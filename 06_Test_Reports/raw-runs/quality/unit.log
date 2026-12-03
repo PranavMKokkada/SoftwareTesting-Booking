@@ -1,0 +1,21 @@
+$ pnpm --filter @hotel/api test:unit && pnpm --filter @hotel/tests test:unit
+$ vitest run --config vitest.config.ts src/domain.test.ts
+
+ RUN  v4.1.12 /Users/pranavmk/Documents/Codex/2026-11-17/software-testing-team-responses-1-xlsx-2/outputs/Software-Testing-Portfolio/apps/api
+
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  01:18:57
+   Duration  155ms (transform 28ms, setup 0ms, import 37ms, tests 18ms, environment 0ms)
+
+$ vitest run --config vitest.config.ts
+
+ RUN  v4.1.12 /Users/pranavmk/Documents/Codex/2026-11-17/software-testing-team-responses-1-xlsx-2/outputs/Software-Testing-Portfolio/tests
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  01:18:57
+   Duration  161ms (transform 22ms, setup 0ms, import 65ms, tests 4ms, environment 0ms)
+

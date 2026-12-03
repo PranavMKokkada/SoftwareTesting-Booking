@@ -1,0 +1,10 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="14.912453">
+<testsuite name="reservation-flow.spec.ts" timestamp="2026-11-17T19:00:00.877Z" hostname="chromium" tests="1" failures="0" skipped="0" time="2.241" errors="0">
+<testcase name="U-05 @a11y key pages have no critical or serious axe violations" classname="reservation-flow.spec.ts" time="2.241">
+</testcase>
+</testsuite>
+<testsuite name="reservation-flow.spec.ts" timestamp="2026-11-17T19:00:00.877Z" hostname="webkit" tests="1" failures="0" skipped="0" time="3.55" errors="0">
+<testcase name="U-05 @a11y key pages have no critical or serious axe violations" classname="reservation-flow.spec.ts" time="3.55">
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,195 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+enum BookingStatus {
+  HELD
+  CONFIRMED
+  EXPIRED
+  CANCELLED
+}
+
+enum PaymentOutcome {
+  SUCCESS
+  DECLINE
+  TIMEOUT
+}
+
+enum PaymentStatus {
+  SUCCEEDED
+  DECLINED
+  TIMED_OUT
+}
+
+enum PaymentKind {
+  PAYMENT
+  REFUND
+}
+
+model User {
+  id             String    @id @default(uuid()) @db.Uuid
+  name           String
+  normalizedEmail String   @unique
+  passwordHash   String
+  role           UserRole  @default(CUSTOMER)
+  createdAt      DateTime  @default(now())
+  sessions       Session[]
+  bookings       Booking[]
+  idempotency    IdempotencyRecord[]
+  auditEntries   AuditLog[]
+}
+
+model Session {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @db.Uuid
+  tokenHash        String    @unique
+  lastSeenAt       DateTime
+  expiresAt        DateTime
+  absoluteExpiresAt DateTime
+  revokedAt        DateTime?
+  createdAt        DateTime  @default(now())
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model Hotel {
+  id            String     @id @default(uuid()) @db.Uuid
+  name          String
+  city          String
+  timezone      String     @default("Asia/Kolkata")
+  addressText   String
+  description   String
+  ratingDisplay String
+  amenities     String[]   @default([])
+  active        Boolean    @default(true)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  roomTypes     RoomType[]
+
+  @@index([city, active])
+}
+
+model RoomType {
+  id                String          @id @default(uuid()) @db.Uuid
+  hotelId           String          @db.Uuid
+  name              String
+  maxGuests         Int
+  nightlyRatePaise  Int
+  initialInventoryUnits Int
+  amenities         String[]        @default([])
+  active            Boolean         @default(true)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  hotel             Hotel           @relation(fields: [hotelId], references: [id], onDelete: Restrict)
+  inventoryNights   InventoryNight[]
+  bookings          Booking[]
+
+  @@index([hotelId, active])
+}
+
+model InventoryNight {
+  roomTypeId String   @db.Uuid
+  night      DateTime @db.Date
+  totalUnits Int
+  heldUnits  Int      @default(0)
+  soldUnits  Int      @default(0)
+  updatedAt  DateTime @updatedAt
+  roomType   RoomType @relation(fields: [roomTypeId], references: [id], onDelete: Restrict)
+
+  @@id([roomTypeId, night])
+  @@index([night])
+}
+
+model Booking {
+  id              String        @id @default(uuid()) @db.Uuid
+  code            String        @unique
+  userId          String        @db.Uuid
+  roomTypeId      String        @db.Uuid
+  checkIn         DateTime      @db.Date
+  checkOut        DateTime      @db.Date
+  rooms           Int
+  guests          Int
+  status          BookingStatus @default(HELD)
+  quoteSnapshot   Json
+  holdExpiresAt   DateTime?
+  confirmedAt     DateTime?
+  cancelledAt     DateTime?
+  refundPaise     Int           @default(0)
+  cancellationReason String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  user            User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  roomType        RoomType      @relation(fields: [roomTypeId], references: [id], onDelete: Restrict)
+  nights          BookingNight[]
+  payments        MockPayment[]
+
+  @@index([userId, createdAt])
+  @@index([status, holdExpiresAt])
+  @@index([roomTypeId, checkIn, checkOut])
+}
+
+model BookingNight {
+  bookingId       String   @db.Uuid
+  night           DateTime @db.Date
+  units           Int
+  nightlyRatePaise Int
+  booking         Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@id([bookingId, night])
+}
+
+model MockPayment {
+  id         String         @id @default(uuid()) @db.Uuid
+  bookingId  String         @db.Uuid
+  kind       PaymentKind    @default(PAYMENT)
+  outcome    PaymentOutcome
+  status     PaymentStatus
+  amountPaise Int
+  attempt    Int
+  eventId    String         @unique
+  occurredAt DateTime       @default(now())
+  booking    Booking        @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+
+  @@index([bookingId, occurredAt])
+}
+
+model IdempotencyRecord {
+  id          String    @id @default(uuid()) @db.Uuid
+  scope       String
+  userId      String    @db.Uuid
+  key         String
+  requestHash String
+  response    Json?
+  statusCode  Int?
+  createdAt   DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([scope, userId, key])
+  @@index([createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String   @db.Uuid
+  action     String
+  entityId   String
+  beforeJson Json?
+  afterJson  Json?
+  requestId  String
+  createdAt  DateTime @default(now())
+  actor      User     @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([createdAt])
+  @@index([actorId, createdAt])
+}

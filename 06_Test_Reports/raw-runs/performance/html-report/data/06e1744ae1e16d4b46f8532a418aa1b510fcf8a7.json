@@ -1,0 +1,52 @@
+{
+  "testId": "PERF-01",
+  "startedAt": "2026-11-17T19:54:49.793Z",
+  "completedAt": "2026-11-17T19:56:49.841Z",
+  "exactCommand": "pnpm test:performance",
+  "outputPath": "/Users/pranavmk/Documents/Codex/2026-11-17/software-testing-team-responses-1-xlsx-2/outputs/Software-Testing-Portfolio/tests/test-results/api/performance-search-PERF-01-7cd6e-ainst-the-isolated-database/search-load.json",
+  "environment": {
+    "node": "v26.8.2",
+    "pnpm": "pnpm@11.25.0",
+    "operatingSystem": "darwin 27.2.0 arm64",
+    "cpuModel": [
+      "Apple M1"
+    ],
+    "logicalCpuCount": 8,
+    "totalMemoryBytes": 17179869184,
+    "postgresVersion": "17.12",
+    "prismaClientVersion": "6.19.3",
+    "playwrightVersion": "1.65.1"
+  },
+  "workload": {
+    "version": "search-load-v1",
+    "seed": {
+      "source": "apps/api/src/seed.ts",
+      "hotels": 3,
+      "roomTypes": 6
+    },
+    "endpoint": "GET /api/v1/hotels",
+    "query": {
+      "city": "Bengaluru",
+      "checkIn": "2026-11-21",
+      "checkOut": "2026-11-23",
+      "guests": 2,
+      "rooms": 1
+    },
+    "concurrentClients": 50,
+    "targetDurationMs": 120000,
+    "actualDurationMs": 120021,
+    "totalRequests": 47461
+  },
+  "results": {
+    "successfulRequests": 47461,
+    "errors": 0,
+    "errorRate": 0,
+    "requestsPerSecond": 395.4384821439764,
+    "p50Ms": 74.3,
+    "p95Ms": 225.47,
+    "p99Ms": 262.69,
+    "proposedP95BudgetMs": 800,
+    "withinProposedP95Budget": true,
+    "errorSamples": []
+  }
+}

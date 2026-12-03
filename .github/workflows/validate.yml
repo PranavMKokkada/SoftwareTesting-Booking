@@ -1,0 +1,68 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: hotel_reservations
+          POSTGRES_USER: hotel
+          POSTGRES_PASSWORD: hotel_local_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U hotel -d hotel_reservations"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://hotel:hotel_local_only@localhost:5432/hotel_reservations?schema=public
+      TEST_DATABASE_URL: postgresql://hotel:hotel_local_only@localhost:5432/hotel_reservations_test?schema=public
+      APP_ORIGIN: http://localhost:3000
+      SESSION_COOKIE_SECURE: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Create isolated test database
+        run: PGPASSWORD=hotel_local_only psql -h localhost -U hotel -d hotel_reservations -c 'CREATE DATABASE hotel_reservations_test OWNER hotel;'
+      - run: pnpm db:migrate
+      - run: pnpm db:seed
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test:unit
+      - run: pnpm test:integration
+      - run: pnpm test:api
+      - run: pnpm test:security
+      - run: pnpm test:concurrency
+      - run: pnpm test:performance
+      - run: pnpm build
+      - run: pnpm --filter @hotel/tests exec playwright install --with-deps
+      - run: pnpm test:e2e
+      - run: pnpm test:accessibility
+      - run: pnpm test:coverage
+      - run: pnpm test:mutation
+      - run: pnpm reports:generate
+      - name: Upload test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-artifacts
+          path: |
+            tests/playwright-report/
+            tests/test-results/
+            apps/api/reports/mutation/
+            apps/api/coverage/
+            tests/coverage/
+          if-no-files-found: ignore

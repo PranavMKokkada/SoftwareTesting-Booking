@@ -1,0 +1,68 @@
+<testsuites id="" name="" tests="29" failures="0" skipped="0" errors="0" time="66.526856">
+<testsuite name="api/admin-invariants.spec.ts" timestamp="2026-11-17T20:01:58.077Z" hostname="" tests="3" failures="0" skipped="0" time="0.666" errors="0">
+<testcase name="I-14/D-06 admin cannot reduce inventory below a confirmed commitment" classname="api/admin-invariants.spec.ts" time="0.378">
+</testcase>
+<testcase name="D-07 customer cannot change inventory and the denied mutation leaves persistence unchanged" classname="api/admin-invariants.spec.ts" time="0.149">
+</testcase>
+<testcase name="D-10 admin cannot create a room type under a room UUID and changes no entities" classname="api/admin-invariants.spec.ts" time="0.139">
+</testcase>
+</testsuite>
+<testsuite name="api/auth.spec.ts" timestamp="2026-11-17T20:01:58.077Z" hostname="" tests="9" failures="0" skipped="0" time="0.803" errors="0">
+<testcase name="A-01 registration normalizes email and does not expose password" classname="api/auth.spec.ts" time="0.083">
+</testcase>
+<testcase name="A-02 duplicate email differing only by case is rejected" classname="api/auth.spec.ts" time="0.161">
+</testcase>
+<testcase name="A-03 invalid email and missing name return field errors" classname="api/auth.spec.ts" time="0.025">
+</testcase>
+<testcase name="A-04 password below policy minimum creates no session" classname="api/auth.spec.ts" time="0.026">
+</testcase>
+<testcase name="A-05 valid credentials create a session and A-06 invalid credentials stay generic" classname="api/auth.spec.ts" time="0.186">
+</testcase>
+<testcase name="A-12 unauthenticated customer routes reject access" classname="api/auth.spec.ts" time="0.028">
+</testcase>
+<testcase name="A-13 customer cannot access administrator data" classname="api/auth.spec.ts" time="0.077">
+</testcase>
+<testcase name="A-08 logout revokes the original session cookie" classname="api/auth.spec.ts" time="0.081">
+</testcase>
+<testcase name="A-14 login rotates an existing session token and rejects replay of the old cookie" classname="api/auth.spec.ts" time="0.136">
+</testcase>
+</testsuite>
+<testsuite name="api/search.spec.ts" timestamp="2026-11-17T20:01:58.077Z" hostname="" tests="10" failures="0" skipped="0" time="0.364" errors="0">
+<testcase name="S-02 unknown city returns an empty result set" classname="api/search.spec.ts" time="0.035">
+</testcase>
+<testcase name="S-01 city matching is case insensitive" classname="api/search.spec.ts" time="0.049">
+</testcase>
+<testcase name="S-06 checkout before check-in is rejected" classname="api/search.spec.ts" time="0.025">
+</testcase>
+<testcase name="S-03 check-in today is rejected while tomorrow is accepted" classname="api/search.spec.ts" time="0.043">
+</testcase>
+<testcase name="S-04 check-in day 180 is accepted and day 181 is rejected" classname="api/search.spec.ts" time="0.03">
+</testcase>
+<testcase name="S-05 stay lengths 0, 1, 14 and 15 enforce the inclusive 1-to-14-night range" classname="api/search.spec.ts" time="0.046">
+</testcase>
+<testcase name="S-08 nightly price bounds include both endpoints" classname="api/search.spec.ts" time="0.042">
+</testcase>
+<testcase name="S-09 price sorting is deterministic in ascending and descending order" classname="api/search.spec.ts" time="0.039">
+</testcase>
+<testcase name="S-07 invalid calendar dates return a safe validation error" classname="api/search.spec.ts" time="0.024">
+</testcase>
+<testcase name="S-12 city injection payload is handled as plain data" classname="api/search.spec.ts" time="0.031">
+</testcase>
+</testsuite>
+<testsuite name="api/security-coverage.spec.ts" timestamp="2026-11-17T20:01:58.077Z" hostname="" tests="7" failures="0" skipped="0" time="60.809" errors="0">
+<testcase name="A-07 login abuse is rate limited by IP and normalized account" classname="api/security-coverage.spec.ts" time="60.144">
+</testcase>
+<testcase name="A-09 idle expiry is valid 1ms before and rejected 1ms after" classname="api/security-coverage.spec.ts" time="0.122">
+</testcase>
+<testcase name="A-10 absolute session expiry is enforced independently of activity" classname="api/security-coverage.spec.ts" time="0.124">
+</testcase>
+<testcase name="X-02 registration cannot elevate role through a client payload" classname="api/security-coverage.spec.ts" time="0.112">
+</testcase>
+<testcase name="X-08 oversized JSON is rejected safely without registration" classname="api/security-coverage.spec.ts" time="0.052">
+</testcase>
+<testcase name="X-11 auth DTO exposes only explicit public user fields" classname="api/security-coverage.spec.ts" time="0.082">
+</testcase>
+<testcase name="D-08 administrator mutation records actor and before/after audit data" classname="api/security-coverage.spec.ts" time="0.173">
+</testcase>
+</testsuite>
+</testsuites>

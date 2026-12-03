@@ -1,0 +1,14 @@
+<testsuites id="" name="" tests="5" failures="0" skipped="0" errors="0" time="6.057902">
+<testsuite name="concurrency/holds.spec.ts" timestamp="2026-11-17T20:01:44.696Z" hostname="" tests="5" failures="0" skipped="0" time="2.431" errors="0">
+<testcase name="I-07 twenty simultaneous holds for the last unit never oversell across ten repetitions" classname="concurrency/holds.spec.ts" time="1.293">
+</testcase>
+<testcase name="I-08 fifty simultaneous holds for two units stay within persisted capacity" classname="concurrency/holds.spec.ts" time="0.562">
+</testcase>
+<testcase name="I-09 concurrent overlapping multi-night holds preserve every nightly capacity" classname="concurrency/holds.spec.ts" time="0.26">
+</testcase>
+<testcase name="I-11 retries a test-injected serialization conflict without duplicate held inventory" classname="concurrency/holds.spec.ts" time="0.153">
+</testcase>
+<testcase name="I-11 stops retrying after the transaction retry bound without writing a partial hold" classname="concurrency/holds.spec.ts" time="0.163">
+</testcase>
+</testsuite>
+</testsuites>

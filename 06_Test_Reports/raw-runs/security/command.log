@@ -1,0 +1,54 @@
+$ pnpm --filter @hotel/tests test:security
+$ playwright test --config playwright.api.config.ts src/security src/api/security-coverage.spec.ts
+$ bash scripts/ensure-test-db.sh
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "hotel_reservations_test", schema "public" at "localhost:5432"
+
+Applying migration `20261117174657_init`
+
+Database reset successful
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261117174657_init/
+    └─ migration.sql
+
+Running generate... (Use --skip-generate to skip the generators)
+[2K[1A[2K[GRunning generate... - Prisma Client
+[2K[1A[2K[G✔ Generated Prisma Client (v6.19.3) to 
+./node_modules/.pnpm/@prisma+client@6.19.3_prisma@6.19.3_magicast@0.3.5_typescri
+pt@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 67ms
+
+$ cd ../../ && prisma generate --schema prisma/schema.prisma
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./node_modules/.pnpm/@prisma+client@6.19.3_prisma@6.19.3_magicast@0.3.5_typescript@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 52ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+
+$ node --env-file-if-exists=../../.env --import=tsx/esm src/seed.ts
+Seeded 3 fictional hotels and 6 room types.
+
+Running 12 tests using 1 worker
+
+(node:4568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 src/api/security-coverage.spec.ts:5:1 › A-07 login abuse is rate limited by IP and normalized account (1.0m)
+  ✓   2 src/api/security-coverage.spec.ts:19:1 › A-09 idle expiry is valid 1ms before and rejected 1ms after (142ms)
+  ✓   3 src/api/security-coverage.spec.ts:34:1 › A-10 absolute session expiry is enforced independently of activity (124ms)
+  ✓   4 src/api/security-coverage.spec.ts:48:1 › X-02 registration cannot elevate role through a client payload (120ms)
+  ✓   5 src/api/security-coverage.spec.ts:63:1 › X-08 oversized JSON is rejected safely without registration (51ms)
+  ✓   6 src/api/security-coverage.spec.ts:73:1 › X-11 auth DTO exposes only explicit public user fields (92ms)
+  ✓   7 src/api/security-coverage.spec.ts:81:1 › D-08 administrator mutation records actor and before/after audit data (145ms)
+  ✓   8 src/security/errors.spec.ts:6:1 › X-06 malformed session cookie is rejected (27ms)
+  ✓   9 src/security/errors.spec.ts:11:1 › unknown-route errors do not disclose stack or database details (24ms)
+  ✓  10 src/security/errors.spec.ts:18:1 › X-12 malformed JSON does not mutate state (25ms)
+  ✓  11 src/security/errors.spec.ts:27:1 › X-05 unsafe cookie-authenticated requests reject a foreign origin (78ms)
+  ✓  12 src/security/errors.spec.ts:36:1 › X-06 a forged value for the real session cookie is not accepted (79ms)
+
+  12 passed (1.1m)

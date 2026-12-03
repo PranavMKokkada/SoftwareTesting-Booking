@@ -1,0 +1,54 @@
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 9h ago)
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 1.1s using pnpm v11.25.0
+$ pnpm --filter @hotel/api test:coverage && pnpm --filter @hotel/tests test:coverage
+$ vitest run src/domain.test.ts --coverage
+
+ RUN  v4.1.12 /Users/pranavmk/Downloads/Software-Testing-Portfolio/apps/api
+      Coverage enabled with v8
+
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  09:53:00
+   Duration  295ms (transform 41ms, setup 0ms, import 57ms, tests 45ms, environment 0ms)
+
+ % Coverage report from v8
+-----------|---------|----------|---------|---------|-------------------
+File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------|---------|----------|---------|---------|-------------------
+-----------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 53/53 )
+Branches     : 100% ( 55/55 )
+Functions    : 100% ( 14/14 )
+Lines        : 100% ( 48/48 )
+================================================================================
+$ vitest run --config vitest.config.ts --coverage
+
+ RUN  v4.1.12 /Users/pranavmk/Downloads/Software-Testing-Portfolio/tests
+      Coverage enabled with v8
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  09:53:01
+   Duration  289ms (transform 32ms, setup 0ms, import 105ms, tests 7ms, environment 0ms)
+
+ % Coverage report from v8
+----------|---------|----------|---------|---------|-------------------
+File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------|---------|----------|---------|---------|-------------------
+All files |       0 |        0 |       0 |       0 |                   
+----------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : Unknown% ( 0/0 )
+Branches     : Unknown% ( 0/0 )
+Functions    : Unknown% ( 0/0 )
+Lines        : Unknown% ( 0/0 )
+================================================================================

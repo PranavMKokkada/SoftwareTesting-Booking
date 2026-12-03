@@ -1,0 +1,10 @@
+pairwise_id,browser,viewport,role,payment_outcome,status,actual_result,evidence_path
+PW-01,Chromium,Desktop,Visitor,SUCCESS,NOT RUN,,
+PW-02,Chromium,Mobile_390px,Customer,DECLINE,NOT RUN,,
+PW-03,Firefox,Desktop,Customer,TIMEOUT,NOT RUN,,
+PW-04,Firefox,Mobile_390px,Administrator,SUCCESS,NOT RUN,,
+PW-05,WebKit,Desktop,Administrator,DECLINE,NOT RUN,,
+PW-06,WebKit,Mobile_390px,Visitor,TIMEOUT,NOT RUN,,
+PW-07,Chromium,Desktop,Administrator,TIMEOUT,NOT RUN,,
+PW-08,Firefox,Desktop,Visitor,DECLINE,NOT RUN,,
+PW-09,WebKit,Desktop,Customer,SUCCESS,NOT RUN,,

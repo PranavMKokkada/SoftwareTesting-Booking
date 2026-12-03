@@ -1,0 +1,6 @@
+API readiness: HTTP 200
+Web page: HTTP 200
+  HTML bytes: 22612
+Web-to-API hotel search: HTTP 200
+  Matching stays: 2
+  First result: Malgudi House Bengaluru / Deluxe Room

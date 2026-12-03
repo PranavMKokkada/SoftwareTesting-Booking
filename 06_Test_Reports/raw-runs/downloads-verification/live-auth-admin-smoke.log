@@ -1,0 +1,5 @@
+Customer login through web proxy: HTTP 200
+Customer session check: HTTP 200, role CUSTOMER
+Customer logout: HTTP 200
+Admin login through web proxy: HTTP 200
+Admin hotel list: HTTP 200, 3 seeded hotels

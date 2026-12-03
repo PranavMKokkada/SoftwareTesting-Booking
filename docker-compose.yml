@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: hotel_reservations
+      POSTGRES_USER: hotel
+      POSTGRES_PASSWORD: hotel_local_only
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hotel -d hotel_reservations"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - hotel-db:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/01-init-test-db.sql:ro
+
+volumes:
+  hotel-db:

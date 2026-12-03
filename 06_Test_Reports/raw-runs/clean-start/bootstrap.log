@@ -1,0 +1,33 @@
+Scope: all 5 workspace projects
+Already up to date
+Done in 239ms using pnpm v11.25.0
+ Volume hotel-cleanstart_hotel-db Creating 
+ Network hotel-cleanstart_default Creating 
+ Volume hotel-cleanstart_hotel-db Created 
+ Network hotel-cleanstart_default Created 
+ Container hotel-cleanstart-db-1 Creating 
+ Container hotel-cleanstart-db-1 Created 
+ Container hotel-cleanstart-db-1 Starting 
+ Container hotel-cleanstart-db-1 Started 
+ Container hotel-cleanstart-db-1 Waiting 
+ Container hotel-cleanstart-db-1 Healthy 
+$ pnpm --filter @hotel/api db:migrate
+$ cd ../../ && prisma migrate deploy --schema prisma/schema.prisma
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "hotel_reservations", schema "public" at "localhost:55432"
+
+1 migration found in prisma/migrations
+
+Applying migration `20261117174657_init`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261117174657_init/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+$ pnpm --filter @hotel/api db:seed
+$ node --env-file-if-exists=../../.env --import=tsx/esm src/seed.ts
+Seeded 3 fictional hotels and 6 room types.

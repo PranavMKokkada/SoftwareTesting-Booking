@@ -1,0 +1,48 @@
+$ pnpm --filter @hotel/api test:coverage && pnpm --filter @hotel/tests test:coverage
+$ vitest run src/domain.test.ts --coverage
+
+ RUN  v4.1.12 /Users/pranavmk/Documents/Codex/2026-11-17/software-testing-team-responses-1-xlsx-2/outputs/Software-Testing-Portfolio/apps/api
+      Coverage enabled with v8
+
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  00:38:32
+   Duration  172ms (transform 26ms, setup 0ms, import 36ms, tests 18ms, environment 0ms)
+
+ % Coverage report from v8
+-----------|---------|----------|---------|---------|-------------------
+File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------|---------|----------|---------|---------|-------------------
+-----------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 53/53 )
+Branches     : 100% ( 55/55 )
+Functions    : 100% ( 14/14 )
+Lines        : 100% ( 48/48 )
+================================================================================
+$ vitest run --config vitest.config.ts --coverage
+
+ RUN  v4.1.12 /Users/pranavmk/Documents/Codex/2026-11-17/software-testing-team-responses-1-xlsx-2/outputs/Software-Testing-Portfolio/tests
+      Coverage enabled with v8
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:38:33
+   Duration  230ms (transform 24ms, setup 0ms, import 74ms, tests 5ms, environment 0ms)
+
+ % Coverage report from v8
+----------|---------|----------|---------|---------|-------------------
+File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------|---------|----------|---------|---------|-------------------
+All files |       0 |        0 |       0 |       0 |                   
+----------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : Unknown% ( 0/0 )
+Branches     : Unknown% ( 0/0 )
+Functions    : Unknown% ( 0/0 )
+Lines        : Unknown% ( 0/0 )
+================================================================================

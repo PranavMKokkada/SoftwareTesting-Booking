@@ -1,0 +1,22 @@
+$ pnpm --parallel --filter @hotel/api --filter @hotel/web dev
+Scope: 2 of 5 workspace projects
+apps/api dev$ node --env-file-if-exists=../../.env --import=tsx/esm --watch src/server.ts
+apps/web dev$ next dev --port 3000
+apps/api dev: {"level":30,"time":1794975909735,"pid":17141,"hostname":"172-1-50-51.lightspeed.stlsmo.sbcglobal.net","msg":"Server listening at http://127.0.0.1:4000"}
+apps/api dev: {"level":30,"time":1794975909735,"pid":17141,"hostname":"172-1-50-51.lightspeed.stlsmo.sbcglobal.net","msg":"Server listening at http://172.1.50.51:4000"}
+apps/api dev: {"level":30,"time":1794975909735,"pid":17141,"hostname":"172-1-50-51.lightspeed.stlsmo.sbcglobal.net","msg":"Server listening at http://192.168.2.1:4000"}
+apps/web dev: ⨯ Failed to start server
+apps/web dev: Error: listen EADDRINUSE: address already in use :::3000
+apps/web dev:     at new Promise (<anonymous>) {
+apps/web dev:   code: 'EADDRINUSE',
+apps/web dev:   errno: -48,
+apps/web dev:   syscall: 'listen',
+apps/web dev:   address: '::',
+apps/web dev:   port: 3000
+apps/web dev: }
+apps/web dev: [?25h
+apps/web dev: Failed
+/Users/pranavmk/Downloads/Software-Testing-Portfolio/apps/web:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @hotel/web@1.0.0 dev: `next dev --port 3000`
+Exit status 1
+[ELIFECYCLE] Command failed with exit code 1.

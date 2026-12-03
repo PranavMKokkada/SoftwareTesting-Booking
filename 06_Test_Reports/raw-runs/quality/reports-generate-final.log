@@ -1,0 +1,16 @@
+$ pnpm --filter @hotel/tests reports:generate
+$ node src/reports/generate.mjs
+{
+  "generatedAt": "2026-11-17T20:14:22.731Z",
+  "runFiles": [
+    "2026-11-18-final-evidence-reconciliation.json"
+  ],
+  "statuses": {
+    "PASS": 71,
+    "FAIL": 0,
+    "BLOCKED": 2,
+    "SKIPPED": 0,
+    "NOT RUN": 47
+  },
+  "note": "Counts are derived from execution JSON files."
+}

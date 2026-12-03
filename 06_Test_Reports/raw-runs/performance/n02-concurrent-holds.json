@@ -1,0 +1,15 @@
+{
+  "testId": "N-02",
+  "concurrency": 20,
+  "availableUnits": 1,
+  "samples": 20,
+  "statusCounts": {
+    "201": 1,
+    "409": 19
+  },
+  "latencyMs": {
+    "p50": 170.62,
+    "p95": 176.2,
+    "p99": 177.15
+  }
+}

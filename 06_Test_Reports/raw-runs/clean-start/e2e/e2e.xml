@@ -1,0 +1,30 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="13.262144000000001">
+<testsuite name="reservation-flow.spec.ts" timestamp="2026-11-17T19:12:23.676Z" hostname="chromium" tests="2" failures="0" skipped="0" time="6.716" errors="0">
+<testcase name="U-01/U-06 desktop guest searches, retries a timeout, confirms and cancels" classname="reservation-flow.spec.ts" time="5.344">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-chromium/attachments/01-home-desktop-png-d70c01bc724859cf28e16a112c54812933c4a95d.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-chromium/attachments/03-search-results-png-93afffb5a782a7da404965d127f16eef91280db4.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-chromium/attachments/04-checkout-start-png-ecda5191514d5526e79d351d969dae4e2bf957a5.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-chromium/attachments/05-checkout-hold-png-f0e925e022c5314067be81f7b06409ffcc1fa3a7.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-chromium/attachments/05b-timeout-retry-png-5729c6ec08c5025299d2d2dd8106c4b4fbc6842b.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-chromium/attachments/06-confirmation-png-2b23e73d0dd177b8d3401687407265ee73019d18.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-chromium/attachments/07-my-bookings-png-47e568b5b9cf03c2836a7a5a194f7cec3f862d53.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="administrator can open management and inventory workflows" classname="reservation-flow.spec.ts" time="1.372">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../e2e/reservation-flow-administr-d0900-ent-and-inventory-workflows-chromium/attachments/08-admin-inventory-png-b5390b5f0e4700173f13dfc7d016a647ebe67d6d.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

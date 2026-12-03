@@ -1,0 +1,17 @@
+requirement_id,requirement,case_ids,verification_note
+FR-01,Registration and secure sessions,"A-01..A-14; X-05..X-09",Session/authentication behaviors and cookie/CSRF boundaries
+FR-02,Hotel catalog and discovery,"S-01..S-02; U-01",Catalog and hotel discovery flows
+FR-03,Date-sensitive hotel search,"S-03..S-12; I-03",Date, filter, occupancy and all-night availability checks
+FR-04,Transparent quote and price snapshot,"B-06..B-12",Server-calculated integer-paise quote and immutable hold snapshot
+FR-05,Temporary hold and transactional inventory,"I-01..I-14; B-01..B-05; B-14..B-16",Capacity, date overlap, rollback and booking idempotency
+FR-06,Deterministic simulated payment,"P-01..P-11",Only fake outcomes; no payment credentials
+FR-07,Confirmation and receipt,"B-01; P-01; U-01",Confirmation state and quote presentation
+FR-08,Owner-only booking history/actions,"B-13; C-09; U-08",Foreign booking access must not disclose or mutate
+FR-09,Cancellation and simulated refunds,"C-01..C-10",Cutoff, state transition, atomic release and replay
+FR-10,Administrator catalog and room management,"D-01..D-03; D-09..D-10",Admin-controlled catalog, pricing, entity consistency and safe deactivation
+FR-11,Administrator nightly inventory,"D-04..D-06; I-14",Future capacity updates cannot drop below commitments
+FR-12,Administrator booking visibility and audit,"D-08; X-01",Admin read-only booking visibility and persistent audit record
+FR-13,Security and authorization,"A-07..A-14; X-01..X-13; B-06; B-13; S-12; D-07; D-10; C-09; P-09",Server-side access controls, safe errors, abuse controls and trust-boundary validation
+FR-14,Diagnostics and readiness,"N-04..N-07; X-10",Safe request diagnostics and database readiness behavior
+FR-15,Accessibility and responsive UI,"U-02..U-10",Keyboard, labels, announcement, viewport and browser checks
+FR-16,Testing and evidence lifecycle,"N-01..N-10",Execution traceability, coverage, mutation, performance and reproducibility

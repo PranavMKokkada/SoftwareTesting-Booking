@@ -1,0 +1,71 @@
+$ pnpm --filter @hotel/tests test:api
+$ playwright test --config playwright.api.config.ts src/api
+$ bash scripts/ensure-test-db.sh
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "hotel_reservations_test", schema "public" at "localhost:5432"
+
+Applying migration `20261117174657_init`
+
+Database reset successful
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261117174657_init/
+    └─ migration.sql
+
+Running generate... (Use --skip-generate to skip the generators)
+[2K[1A[2K[GRunning generate... - Prisma Client
+[2K[1A[2K[G✔ Generated Prisma Client (v6.19.3) to 
+./node_modules/.pnpm/@prisma+client@6.19.3_prisma@6.19.3_magicast@0.3.5_typescri
+pt@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 84ms
+
+$ cd ../../ && prisma generate --schema prisma/schema.prisma
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./node_modules/.pnpm/@prisma+client@6.19.3_prisma@6.19.3_magicast@0.3.5_typescript@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 78ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+
+$ node --env-file-if-exists=../../.env --import=tsx/esm src/seed.ts
+Seeded 3 fictional hotels and 6 room types.
+
+Running 29 tests using 1 worker
+
+(node:16990) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 src/api/admin-invariants.spec.ts:23:1 › I-14/D-06 admin cannot reduce inventory below a confirmed commitment (535ms)
+  ✓   2 src/api/admin-invariants.spec.ts:57:1 › D-07 customer cannot change inventory and the denied mutation leaves persistence unchanged (168ms)
+  ✓   3 src/api/admin-invariants.spec.ts:76:1 › D-10 admin cannot create a room type under a room UUID and changes no entities (182ms)
+  ✓   4 src/api/auth.spec.ts:6:1 › A-01 registration normalizes email and does not expose password (98ms)
+  ✓   5 src/api/auth.spec.ts:18:1 › A-02 duplicate email differing only by case is rejected (191ms)
+  ✓   6 src/api/auth.spec.ts:25:1 › A-03 invalid email and missing name return field errors (36ms)
+  ✓   7 src/api/auth.spec.ts:35:1 › A-04 password below policy minimum creates no session (35ms)
+  ✓   8 src/api/auth.spec.ts:42:1 › A-05 valid credentials create a session and A-06 invalid credentials stay generic (199ms)
+  ✓   9 src/api/auth.spec.ts:56:1 › A-12 unauthenticated customer routes reject access (37ms)
+  ✓  10 src/api/auth.spec.ts:70:1 › A-13 customer cannot access administrator data (100ms)
+  ✓  11 src/api/auth.spec.ts:77:1 › A-08 logout revokes the original session cookie (108ms)
+  ✓  12 src/api/auth.spec.ts:95:1 › A-14 login rotates an existing session token and rejects replay of the old cookie (198ms)
+  ✓  13 src/api/search.spec.ts:4:1 › S-02 unknown city returns an empty result set (48ms)
+  ✓  14 src/api/search.spec.ts:16:1 › S-01 city matching is case insensitive (61ms)
+  ✓  15 src/api/search.spec.ts:28:1 › S-06 checkout before check-in is rejected (30ms)
+  ✓  16 src/api/search.spec.ts:39:1 › S-03 check-in today is rejected while tomorrow is accepted (39ms)
+  ✓  17 src/api/search.spec.ts:46:1 › S-04 check-in day 180 is accepted and day 181 is rejected (32ms)
+  ✓  18 src/api/search.spec.ts:53:1 › S-05 stay lengths 0, 1, 14 and 15 enforce the inclusive 1-to-14-night range (51ms)
+  ✓  19 src/api/search.spec.ts:63:1 › S-08 nightly price bounds include both endpoints (43ms)
+  ✓  20 src/api/search.spec.ts:77:1 › S-09 price sorting is deterministic in ascending and descending order (51ms)
+  ✓  21 src/api/search.spec.ts:88:1 › S-07 invalid calendar dates return a safe validation error (30ms)
+  ✓  22 src/api/search.spec.ts:99:1 › S-12 city injection payload is handled as plain data (46ms)
+  ✓  23 src/api/security-coverage.spec.ts:5:1 › A-07 login abuse is rate limited by IP and normalized account (1.0m)
+  ✓  24 src/api/security-coverage.spec.ts:19:1 › A-09 idle expiry is valid 1ms before and rejected 1ms after (166ms)
+  ✓  25 src/api/security-coverage.spec.ts:34:1 › A-10 absolute session expiry is enforced independently of activity (145ms)
+  ✓  26 src/api/security-coverage.spec.ts:48:1 › X-02 registration cannot elevate role through a client payload (137ms)
+  ✓  27 src/api/security-coverage.spec.ts:63:1 › X-08 oversized JSON is rejected safely without registration (59ms)
+  ✓  28 src/api/security-coverage.spec.ts:73:1 › X-11 auth DTO exposes only explicit public user fields (109ms)
+  ✓  29 src/api/security-coverage.spec.ts:81:1 › D-08 administrator mutation records actor and before/after audit data (176ms)
+
+  29 passed (1.2m)

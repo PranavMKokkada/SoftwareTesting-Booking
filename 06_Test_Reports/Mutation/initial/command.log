@@ -1,0 +1,768 @@
+$ pnpm --filter @hotel/api test:mutation
+$ stryker run --mutate src/domain.ts
+[32m00:31:00 (93537) INFO ProjectReader[39m Found 1 of 26 file(s) to be mutated.
+[32m00:31:00 (93537) INFO Instrumenter[39m Instrumented 1 source file(s) with 220 mutant(s)
+[32m00:31:00 (93537) INFO ConcurrencyTokenProvider[39m Creating 7 test runner process(es).
+[32m00:31:01 (93537) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m00:31:01 (93537) INFO DryRunExecutor[39m Initial test run succeeded. Ran 10 tests in 0 seconds (net 19.90441800000019 ms, overhead 193.0955819999998 ms).
+
+All tests/domain.test.ts
+  ✓ hotel date rules accepts the inclusive check-in and exclusive checkout range [line 13] (killed 43)
+  ✓ hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02 [line 23] (killed 4)
+  ✓ hotel date rules rejects invalid stay 2026-12-02 to 2026-12-02 [line 23] (killed 6)
+  ✓ hotel date rules rejects invalid stay 2026-12-02 to 2026-12-18 [line 23] (killed 1)
+  ~ hotel date rules rejects invalid stay 2026-12-01 to 2026-12-03 [line 23] (covered 63)
+  ✓ hotel date rules rejects invalid stay 2027-05-31 to 2027-06-01 [line 23] (killed 1)
+  ✓ integer paise pricing uses half-up rounding and computes the documented quote [line 29] (killed 37)
+  ✓ integer paise pricing rejects unknown coupons and unsafe amounts [line 45] (killed 2)
+  ✓ refund cutoff and booking transitions refunds at the exact cutoff but not one millisecond later [line 52] (killed 8)
+  ✓ refund cutoff and booking transitions allows only the defined state transitions [line 59] (killed 24)
+
+[NoCoverage] BlockStatement
+src/domain.ts:17:43
+-     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+-       throw new DomainError("INVALID_DATE", "Use a valid YYYY-MM-DD date.");
+-     }
++     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {}
+
+[NoCoverage] StringLiteral
+src/domain.ts:18:27
+-       throw new DomainError("INVALID_DATE", "Use a valid YYYY-MM-DD date.");
++       throw new DomainError("", "Use a valid YYYY-MM-DD date.");
+
+[NoCoverage] StringLiteral
+src/domain.ts:18:43
+-       throw new DomainError("INVALID_DATE", "Use a valid YYYY-MM-DD date.");
++       throw new DomainError("INVALID_DATE", "");
+
+[NoCoverage] BlockStatement
+src/domain.ts:21:82
+-     if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
+-       throw new DomainError("INVALID_DATE", "Use a valid YYYY-MM-DD date.");
+-     }
++     if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {}
+
+[NoCoverage] StringLiteral
+src/domain.ts:22:27
+-       throw new DomainError("INVALID_DATE", "Use a valid YYYY-MM-DD date.");
++       throw new DomainError("", "Use a valid YYYY-MM-DD date.");
+
+[NoCoverage] StringLiteral
+src/domain.ts:22:43
+-       throw new DomainError("INVALID_DATE", "Use a valid YYYY-MM-DD date.");
++       throw new DomainError("INVALID_DATE", "");
+
+[NoCoverage] BlockStatement
+src/domain.ts:53:115
+-     if (!Number.isSafeInteger(numerator) || numerator < 0 || !Number.isSafeInteger(denominator) || denominator < 1) {
+-       throw new DomainError("INVALID_AMOUNT", "Amount must be a non-negative safe integer.");
+-     }
++     if (!Number.isSafeInteger(numerator) || numerator < 0 || !Number.isSafeInteger(denominator) || denominator < 1) {}
+
+[NoCoverage] StringLiteral
+src/domain.ts:54:27
+-       throw new DomainError("INVALID_AMOUNT", "Amount must be a non-negative safe integer.");
++       throw new DomainError("", "Amount must be a non-negative safe integer.");
+
+[NoCoverage] StringLiteral
+src/domain.ts:54:45
+-       throw new DomainError("INVALID_AMOUNT", "Amount must be a non-negative safe integer.");
++       throw new DomainError("INVALID_AMOUNT", "");
+
+[NoCoverage] BlockStatement
+src/domain.ts:60:124
+-     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
+-       throw new DomainError("INVALID_QUOTE", "The room count or stay length is invalid.");
+-     }
++     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {}
+
+[NoCoverage] StringLiteral
+src/domain.ts:61:27
+-       throw new DomainError("INVALID_QUOTE", "The room count or stay length is invalid.");
++       throw new DomainError("", "The room count or stay length is invalid.");
+
+[NoCoverage] StringLiteral
+src/domain.ts:61:44
+-       throw new DomainError("INVALID_QUOTE", "The room count or stay length is invalid.");
++       throw new DomainError("INVALID_QUOTE", "");
+
+[NoCoverage] BlockStatement
+src/domain.ts:63:82
+-     if (nightlyRatesPaise.some((rate) => !Number.isSafeInteger(rate) || rate < 0)) {
+-       throw new DomainError("INVALID_RATE", "Nightly rates must be non-negative integer paise.");
+-     }
++     if (nightlyRatesPaise.some((rate) => !Number.isSafeInteger(rate) || rate < 0)) {}
+
+[NoCoverage] StringLiteral
+src/domain.ts:64:27
+-       throw new DomainError("INVALID_RATE", "Nightly rates must be non-negative integer paise.");
++       throw new DomainError("", "Nightly rates must be non-negative integer paise.");
+
+[NoCoverage] StringLiteral
+src/domain.ts:64:43
+-       throw new DomainError("INVALID_RATE", "Nightly rates must be non-negative integer paise.");
++       throw new DomainError("INVALID_RATE", "");
+
+[NoCoverage] BlockStatement
+src/domain.ts:100:63
+-   export function requireIdempotencyKey(value: unknown): string {
+-     if (typeof value !== "string" || value.length < 8 || value.length > 128) {
+-       throw new DomainError("IDEMPOTENCY_KEY_REQUIRED", "A valid Idempotency-Key header is required.", 400);
+-     }
+-     return value;
+-   }
++   export function requireIdempotencyKey(value: unknown): string {}
+
+[NoCoverage] ConditionalExpression
+src/domain.ts:101:7
+-     if (typeof value !== "string" || value.length < 8 || value.length > 128) {
++     if (true) {
+
+[NoCoverage] ConditionalExpression
+src/domain.ts:101:7
+-     if (typeof value !== "string" || value.length < 8 || value.length > 128) {
++     if (false) {
+
+[NoCoverage] LogicalOperator
+src/domain.ts:101:7
+-     if (typeof value !== "string" || value.length < 8 || value.length > 128) {
++     if ((typeof value !== "string" || value.length < 8) && value.length > 128) {
+
+[NoCoverage] ConditionalExpression
+src/domain.ts:101:7
+-     if (typeof value !== "string" || value.length < 8 || value.length > 128) {
++     if (false || value.length > 128) {
+
+[NoCoverage] LogicalOperator
+src/domain.ts:101:7
+-     if (typeof value !== "string" || value.length < 8 || value.length > 128) {
++     if (typeof value !== "string" && value.length < 8 || value.length > 128) {
+
+[NoCoverage] ConditionalExpression
+src/domain.ts:101:7
+-     if (typeof value !== "string" || value.length < 8 || value.length > 128) {
++     if (false || value.length < 8 || value.length > 128) {
+
+[NoCoverage] EqualityOperator
+src/domain.ts:101:7
+-     if (typeof value !== "string" || value.length < 8 || value.length > 128) {
++     if (typeof value === "string" || value.length < 8 || value.length > 128) {
+
+[NoCoverage] StringLiteral
+src/domain.ts:101:24
+-     if (typeof value !== "string" || value.length < 8 || value.length > 128) {
++     if (typeof value !== "" || value.length < 8 || value.length > 128) {
+
+[NoCoverage] ConditionalExpression
+src/domain.ts:101:36
+-     if (typeof value !== "string" || value.length < 8 || value.length > 128) {
++     if (typeof value !== "string" || false || value.length > 128) {
+
+[NoCoverage] EqualityOperator
+src/domain.ts:101:36
+-     if (typeof value !== "string" || value.length < 8 || value.length > 128) {
++     if (typeof value !== "string" || value.length <= 8 || value.length > 128) {
+
+[NoCoverage] EqualityOperator
+src/domain.ts:101:36
+-     if (typeof value !== "string" || value.length < 8 || value.length > 128) {
++     if (typeof value !== "string" || value.length >= 8 || value.length > 128) {
+
+[NoCoverage] ConditionalExpression
+src/domain.ts:101:56
+-     if (typeof value !== "string" || value.length < 8 || value.length > 128) {
++     if (typeof value !== "string" || value.length < 8 || false) {
+
+[NoCoverage] EqualityOperator
+src/domain.ts:101:56
+-     if (typeof value !== "string" || value.length < 8 || value.length > 128) {
++     if (typeof value !== "string" || value.length < 8 || value.length >= 128) {
+
+[NoCoverage] EqualityOperator
+src/domain.ts:101:56
+-     if (typeof value !== "string" || value.length < 8 || value.length > 128) {
++     if (typeof value !== "string" || value.length < 8 || value.length <= 128) {
+
+[NoCoverage] BlockStatement
+src/domain.ts:101:76
+-     if (typeof value !== "string" || value.length < 8 || value.length > 128) {
+-       throw new DomainError("IDEMPOTENCY_KEY_REQUIRED", "A valid Idempotency-Key header is required.", 400);
+-     }
++     if (typeof value !== "string" || value.length < 8 || value.length > 128) {}
+
+[NoCoverage] StringLiteral
+src/domain.ts:102:27
+-       throw new DomainError("IDEMPOTENCY_KEY_REQUIRED", "A valid Idempotency-Key header is required.", 400);
++       throw new DomainError("", "A valid Idempotency-Key header is required.", 400);
+
+[NoCoverage] StringLiteral
+src/domain.ts:102:55
+-       throw new DomainError("IDEMPOTENCY_KEY_REQUIRED", "A valid Idempotency-Key header is required.", 400);
++       throw new DomainError("IDEMPOTENCY_KEY_REQUIRED", "", 400);
+
+[Survived] StringLiteral
+src/domain.ts:10:17
+-       this.name = "DomainError";
++       this.name = "";
+Tests ran:
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-18
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/domain.ts:17:7
+-     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
++     if (false) {
+Tests ran:
+    hotel date rules accepts the inclusive check-in and exclusive checkout range
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-02
+  and 4 more tests!
+
+
+[Survived] Regex
+src/domain.ts:17:8
+-     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
++     if (!/\d{4}-\d{2}-\d{2}$/.test(value)) {
+Tests ran:
+    hotel date rules accepts the inclusive check-in and exclusive checkout range
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-02
+  and 4 more tests!
+
+
+[Survived] Regex
+src/domain.ts:17:8
+-     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
++     if (!/^\d{4}-\d{2}-\d{2}/.test(value)) {
+Tests ran:
+    hotel date rules accepts the inclusive check-in and exclusive checkout range
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-02
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/domain.ts:21:7
+-     if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
++     if (false) {
+Tests ran:
+    hotel date rules accepts the inclusive check-in and exclusive checkout range
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-02
+  and 4 more tests!
+
+
+[Survived] LogicalOperator
+src/domain.ts:21:7
+-     if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
++     if (Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) !== value) {
+Tests ran:
+    hotel date rules accepts the inclusive check-in and exclusive checkout range
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-02
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/domain.ts:21:39
+-     if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
++     if (Number.isNaN(date.getTime()) || false) {
+Tests ran:
+    hotel date rules accepts the inclusive check-in and exclusive checkout range
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-02
+  and 4 more tests!
+
+
+[Survived] ObjectLiteral
+src/domain.ts:28:50
+-     const parts = new Intl.DateTimeFormat("en-CA", {
+-       timeZone: "Asia/Kolkata",
+-       year: "numeric",
+-       month: "2-digit",
+-       day: "2-digit"
+-     }).formatToParts(date);
++     const parts = new Intl.DateTimeFormat("en-CA", {}).formatToParts(date);
+Tests ran:
+    hotel date rules accepts the inclusive check-in and exclusive checkout range
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-03
+  and 1 more test!
+
+
+[Survived] OptionalChaining
+src/domain.ts:34:34
+-     const part = (type: string) => parts.find((entry) => entry.type === type)?.value;
++     const part = (type: string) => parts.find(entry => entry.type === type).value;
+Tests ran:
+    hotel date rules accepts the inclusive check-in and exclusive checkout range
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-03
+  and 1 more test!
+
+
+[Survived] EqualityOperator
+src/domain.ts:42:35
+-     if (!Number.isInteger(count) || count < 1 || count > 14) {
++     if (!Number.isInteger(count) || count <= 1 || count > 14) {
+Tests ran:
+    hotel date rules accepts the inclusive check-in and exclusive checkout range
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-02
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/domain.ts:43:43
+-       throw new DomainError("INVALID_STAY", "A stay must be between 1 and 14 nights.");
++       throw new DomainError("INVALID_STAY", "");
+Tests ran:
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-18
+
+
+[Survived] StringLiteral
+src/domain.ts:43:27
+-       throw new DomainError("INVALID_STAY", "A stay must be between 1 and 14 nights.");
++       throw new DomainError("", "A stay must be between 1 and 14 nights.");
+Tests ran:
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-18
+
+
+[Survived] EqualityOperator
+src/domain.ts:46:24
+-     if (daysAhead < 1 || daysAhead > 180) {
++     if (daysAhead < 1 || daysAhead >= 180) {
+Tests ran:
+    hotel date rules accepts the inclusive check-in and exclusive checkout range
+    hotel date rules rejects invalid stay 2027-05-31 to 2027-06-01
+
+
+[Survived] StringLiteral
+src/domain.ts:47:27
+-       throw new DomainError("INVALID_CHECK_IN", "Check-in must be 1 to 180 days from today.");
++       throw new DomainError("", "Check-in must be 1 to 180 days from today.");
+Tests ran:
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-03
+    hotel date rules rejects invalid stay 2027-05-31 to 2027-06-01
+
+
+[Survived] StringLiteral
+src/domain.ts:47:47
+-       throw new DomainError("INVALID_CHECK_IN", "Check-in must be 1 to 180 days from today.");
++       throw new DomainError("INVALID_CHECK_IN", "");
+Tests ran:
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-03
+    hotel date rules rejects invalid stay 2027-05-31 to 2027-06-01
+
+
+[Survived] ArrowFunction
+src/domain.ts:49:40
+-     return Array.from({ length: count }, (_, index) => new Date(first.getTime() + index * DAY_MS));
++     return Array.from({ length: count }, () => undefined);
+Tests ran:
+    hotel date rules accepts the inclusive check-in and exclusive checkout range
+
+
+[Survived] ArithmeticOperator
+src/domain.ts:49:81
+-     return Array.from({ length: count }, (_, index) => new Date(first.getTime() + index * DAY_MS));
++     return Array.from({ length: count }, (_, index) => new Date(first.getTime() + index / DAY_MS));
+Tests ran:
+    hotel date rules accepts the inclusive check-in and exclusive checkout range
+
+
+[Survived] ArithmeticOperator
+src/domain.ts:49:63
+-     return Array.from({ length: count }, (_, index) => new Date(first.getTime() + index * DAY_MS));
++     return Array.from({ length: count }, (_, index) => new Date(first.getTime() - index * DAY_MS));
+Tests ran:
+    hotel date rules accepts the inclusive check-in and exclusive checkout range
+
+
+[Survived] LogicalOperator
+src/domain.ts:53:7
+-     if (!Number.isSafeInteger(numerator) || numerator < 0 || !Number.isSafeInteger(denominator) || denominator < 1) {
++     if ((!Number.isSafeInteger(numerator) || numerator < 0 || !Number.isSafeInteger(denominator)) && denominator < 1) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+
+
+[Survived] LogicalOperator
+src/domain.ts:53:7
+-     if (!Number.isSafeInteger(numerator) || numerator < 0 || !Number.isSafeInteger(denominator) || denominator < 1) {
++     if ((!Number.isSafeInteger(numerator) || numerator < 0) && !Number.isSafeInteger(denominator) || denominator < 1) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+
+
+[Survived] ConditionalExpression
+src/domain.ts:53:7
+-     if (!Number.isSafeInteger(numerator) || numerator < 0 || !Number.isSafeInteger(denominator) || denominator < 1) {
++     if (false) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+
+
+[Survived] ConditionalExpression
+src/domain.ts:53:7
+-     if (!Number.isSafeInteger(numerator) || numerator < 0 || !Number.isSafeInteger(denominator) || denominator < 1) {
++     if (false || !Number.isSafeInteger(denominator) || denominator < 1) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+
+
+[Survived] ConditionalExpression
+src/domain.ts:53:7
+-     if (!Number.isSafeInteger(numerator) || numerator < 0 || !Number.isSafeInteger(denominator) || denominator < 1) {
++     if (false || denominator < 1) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+
+
+[Survived] ConditionalExpression
+src/domain.ts:53:43
+-     if (!Number.isSafeInteger(numerator) || numerator < 0 || !Number.isSafeInteger(denominator) || denominator < 1) {
++     if (!Number.isSafeInteger(numerator) || false || !Number.isSafeInteger(denominator) || denominator < 1) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+
+
+[Survived] EqualityOperator
+src/domain.ts:53:43
+-     if (!Number.isSafeInteger(numerator) || numerator < 0 || !Number.isSafeInteger(denominator) || denominator < 1) {
++     if (!Number.isSafeInteger(numerator) || numerator <= 0 || !Number.isSafeInteger(denominator) || denominator < 1) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+
+
+[Survived] ConditionalExpression
+src/domain.ts:53:98
+-     if (!Number.isSafeInteger(numerator) || numerator < 0 || !Number.isSafeInteger(denominator) || denominator < 1) {
++     if (!Number.isSafeInteger(numerator) || numerator < 0 || !Number.isSafeInteger(denominator) || false) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+
+
+[Survived] LogicalOperator
+src/domain.ts:53:7
+-     if (!Number.isSafeInteger(numerator) || numerator < 0 || !Number.isSafeInteger(denominator) || denominator < 1) {
++     if (!Number.isSafeInteger(numerator) && numerator < 0 || !Number.isSafeInteger(denominator) || denominator < 1) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+
+
+[Survived] EqualityOperator
+src/domain.ts:53:98
+-     if (!Number.isSafeInteger(numerator) || numerator < 0 || !Number.isSafeInteger(denominator) || denominator < 1) {
++     if (!Number.isSafeInteger(numerator) || numerator < 0 || !Number.isSafeInteger(denominator) || denominator <= 1) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+
+
+[Survived] LogicalOperator
+src/domain.ts:60:7
+-     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
++     if ((!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1) && nightlyRatesPaise.length > 14) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] ConditionalExpression
+src/domain.ts:60:7
+-     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
++     if (false || nightlyRatesPaise.length > 14) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] ConditionalExpression
+src/domain.ts:60:7
+-     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
++     if (false) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] LogicalOperator
+src/domain.ts:60:7
+-     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
++     if ((!Number.isInteger(rooms) || rooms < 1 || rooms > 3) && nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] ConditionalExpression
+src/domain.ts:60:7
+-     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
++     if (false || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] LogicalOperator
+src/domain.ts:60:7
+-     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
++     if ((!Number.isInteger(rooms) || rooms < 1) && rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] ConditionalExpression
+src/domain.ts:60:7
+-     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
++     if (false || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] LogicalOperator
+src/domain.ts:60:7
+-     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
++     if (!Number.isInteger(rooms) && rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] ConditionalExpression
+src/domain.ts:60:35
+-     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
++     if (!Number.isInteger(rooms) || false || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] ConditionalExpression
+src/domain.ts:60:48
+-     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
++     if (!Number.isInteger(rooms) || rooms < 1 || false || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] EqualityOperator
+src/domain.ts:60:48
+-     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
++     if (!Number.isInteger(rooms) || rooms < 1 || rooms >= 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] ConditionalExpression
+src/domain.ts:60:61
+-     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
++     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || false || nightlyRatesPaise.length > 14) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] EqualityOperator
+src/domain.ts:60:61
+-     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
++     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length <= 1 || nightlyRatesPaise.length > 14) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] ConditionalExpression
+src/domain.ts:60:93
+-     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
++     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || false) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] MethodExpression
+src/domain.ts:63:7
+-     if (nightlyRatesPaise.some((rate) => !Number.isSafeInteger(rate) || rate < 0)) {
++     if (nightlyRatesPaise.every(rate => !Number.isSafeInteger(rate) || rate < 0)) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] ConditionalExpression
+src/domain.ts:63:7
+-     if (nightlyRatesPaise.some((rate) => !Number.isSafeInteger(rate) || rate < 0)) {
++     if (false) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] EqualityOperator
+src/domain.ts:60:93
+-     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length > 14) {
++     if (!Number.isInteger(rooms) || rooms < 1 || rooms > 3 || nightlyRatesPaise.length < 1 || nightlyRatesPaise.length >= 14) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] ArrowFunction
+src/domain.ts:63:30
+-     if (nightlyRatesPaise.some((rate) => !Number.isSafeInteger(rate) || rate < 0)) {
++     if (nightlyRatesPaise.some(() => undefined)) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] LogicalOperator
+src/domain.ts:63:40
+-     if (nightlyRatesPaise.some((rate) => !Number.isSafeInteger(rate) || rate < 0)) {
++     if (nightlyRatesPaise.some((rate) => !Number.isSafeInteger(rate) && rate < 0)) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] ConditionalExpression
+src/domain.ts:63:40
+-     if (nightlyRatesPaise.some((rate) => !Number.isSafeInteger(rate) || rate < 0)) {
++     if (nightlyRatesPaise.some((rate) => false)) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] ConditionalExpression
+src/domain.ts:63:71
+-     if (nightlyRatesPaise.some((rate) => !Number.isSafeInteger(rate) || rate < 0)) {
++     if (nightlyRatesPaise.some((rate) => !Number.isSafeInteger(rate) || false)) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] EqualityOperator
+src/domain.ts:63:71
+-     if (nightlyRatesPaise.some((rate) => !Number.isSafeInteger(rate) || rate < 0)) {
++     if (nightlyRatesPaise.some((rate) => !Number.isSafeInteger(rate) || rate <= 0)) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] StringLiteral
+src/domain.ts:68:27
+-       throw new DomainError("INVALID_COUPON", "This coupon is not valid.");
++       throw new DomainError("", "This coupon is not valid.");
+Tests ran:
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] StringLiteral
+src/domain.ts:68:45
+-       throw new DomainError("INVALID_COUPON", "This coupon is not valid.");
++       throw new DomainError("INVALID_COUPON", "");
+Tests ran:
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] ArithmeticOperator
+src/domain.ts:70:71
+-     const subtotalPaise = nightlyRatesPaise.reduce((sum, rate) => sum + rate * rooms, 0);
++     const subtotalPaise = nightlyRatesPaise.reduce((sum, rate) => sum + rate / rooms, 0);
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] ConditionalExpression
+src/domain.ts:71:7
+-     if (!Number.isSafeInteger(subtotalPaise)) {
++     if (false) {
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] BlockStatement
+src/domain.ts:71:45
+-     if (!Number.isSafeInteger(subtotalPaise)) {
+-       throw new DomainError("INVALID_AMOUNT", "The quote exceeds the supported amount.");
+-     }
++     if (!Number.isSafeInteger(subtotalPaise)) {}
+Tests ran:
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] StringLiteral
+src/domain.ts:72:27
+-       throw new DomainError("INVALID_AMOUNT", "The quote exceeds the supported amount.");
++       throw new DomainError("", "The quote exceeds the supported amount.");
+Tests ran:
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] StringLiteral
+src/domain.ts:72:45
+-       throw new DomainError("INVALID_AMOUNT", "The quote exceeds the supported amount.");
++       throw new DomainError("INVALID_AMOUNT", "");
+Tests ran:
+    integer paise pricing rejects unknown coupons and unsafe amounts
+
+
+[Survived] ArrayDeclaration
+src/domain.ts:80:24
+-       nightlyRatesPaise: [...nightlyRatesPaise],
++       nightlyRatesPaise: [],
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+
+
+[Survived] LogicalOperator
+src/domain.ts:85:17
+-       couponCode: normalizedCoupon ?? null
++       couponCode: normalizedCoupon && null
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+
+
+[Survived] StringLiteral
+src/domain.ts:79:15
+-       currency: "INR",
++       currency: "",
+Tests ran:
+    integer paise pricing uses half-up rounding and computes the documented quote
+
+
+[Survived] ConditionalExpression
+src/domain.ts:97:30
+-       (from === "CONFIRMED" && to === "CANCELLED");
++       (from === "CONFIRMED" && true);
+Tests ran:
+    refund cutoff and booking transitions allows only the defined state transitions
+
+
+Ran 1.30 tests per mutant on average.
+-----------|------------------|----------|-----------|------------|----------|----------|
+           | % Mutation score |          |           |            |          |          |
+File       |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+-----------|--------|---------|----------|-----------|------------|----------|----------|
+All files  |  57.27 |   67.38 |      126 |         0 |         61 |       33 |        0 |
+ domain.ts |  57.27 |   67.38 |      126 |         0 |         61 |       33 |        0 |
+-----------|--------|---------|----------|-----------|------------|----------|----------|
+[32m00:31:07 (93537) INFO HtmlReporter[39m Your report can be found at: file:///Users/pranavmk/Documents/Codex/2026-11-17/software-testing-team-responses-1-xlsx-2/outputs/Software-Testing-Portfolio/apps/api/reports/mutation/mutation.html
+[32m00:31:07 (93537) INFO MutationTestExecutor[39m Done in 7 seconds.

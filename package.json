@@ -1,0 +1,33 @@
+{
+  "name": "hotel-reservation-software-testing-portfolio",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @hotel/api --filter @hotel/web dev",
+    "build": "pnpm -r --if-present build",
+    "lint": "pnpm --filter @hotel/api lint && pnpm --filter @hotel/web lint",
+    "typecheck": "pnpm --filter @hotel/contracts typecheck && pnpm --filter @hotel/api typecheck && pnpm --filter @hotel/web typecheck && pnpm --filter @hotel/tests typecheck",
+    "db:up": "bash scripts/compose.sh up -d --wait db",
+    "db:down": "bash scripts/compose.sh down",
+    "db:ensure-test": "bash scripts/ensure-test-db.sh",
+    "db:migrate": "pnpm --filter @hotel/api db:migrate",
+    "db:seed": "pnpm --filter @hotel/api db:seed",
+    "test:unit": "pnpm --filter @hotel/api test:unit && pnpm --filter @hotel/tests test:unit",
+    "test:integration": "pnpm --filter @hotel/tests test:integration",
+    "test:api": "pnpm --filter @hotel/tests test:api",
+    "test:e2e": "pnpm --filter @hotel/tests test:e2e",
+    "test:accessibility": "pnpm --filter @hotel/tests test:accessibility",
+    "test:concurrency": "pnpm --filter @hotel/tests test:concurrency",
+    "test:security": "pnpm --filter @hotel/tests test:security",
+    "test:performance": "pnpm --filter @hotel/tests test:performance",
+    "test:mutation": "pnpm --filter @hotel/api test:mutation",
+    "test:coverage": "pnpm --filter @hotel/api test:coverage && pnpm --filter @hotel/tests test:coverage",
+    "reports:generate": "pnpm --filter @hotel/tests reports:generate"
+  },
+  "devDependencies": {
+    "@prisma/client": "6.19.3",
+    "prisma": "6.19.3",
+    "typescript": "^5.9.3"
+  }
+}

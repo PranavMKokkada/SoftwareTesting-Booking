@@ -1,0 +1,3 @@
+# Defect Reports
+
+The register records two fixed API defects and one fixed accessibility defect: serialization conflicts surfaced as 500s (DEF-001), a login rate-limit response surfaced as 500 (DEF-002), and U-05 found search-card contrast/name violations (DEF-003). DEF-003 cites retained pre-fix and final evidence. Earlier reported teal and demo-note contrast ratios lack retained raw logs and are labeled unverified in that report. DEF-001 and DEF-002 disclose that their pre-fix raw output was not retained; final regression reports are linked. Use [Defect_Template.md](Defect_Template.md) for further reproduced failures. Do not create a product defect report for an unexecuted test, a fixture correction, or a deliberately injected mutant.

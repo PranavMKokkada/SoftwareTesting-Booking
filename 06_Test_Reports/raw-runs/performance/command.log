@@ -1,0 +1,46 @@
+$ pnpm --filter @hotel/tests test:performance
+$ playwright test --config playwright.api.config.ts src/performance
+$ bash scripts/ensure-test-db.sh
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "hotel_reservations_test", schema "public" at "localhost:5432"
+
+Applying migration `20261117174657_init`
+
+Database reset successful
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261117174657_init/
+    └─ migration.sql
+
+Running generate... (Use --skip-generate to skip the generators)
+[2K[1A[2K[GRunning generate... - Prisma Client
+[2K[1A[2K[G✔ Generated Prisma Client (v6.19.3) to 
+./node_modules/.pnpm/@prisma+client@6.19.3_prisma@6.19.3_magicast@0.3.5_typescri
+pt@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 68ms
+
+$ cd ../../ && prisma generate --schema prisma/schema.prisma
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./node_modules/.pnpm/@prisma+client@6.19.3_prisma@6.19.3_magicast@0.3.5_typescript@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 55ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+$ node --env-file-if-exists=../../.env --import=tsx/esm src/seed.ts
+Seeded 3 fictional hotels and 6 room types.
+
+Running 2 tests using 1 worker
+
+(node:2665) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+N-02 measurement {"testId":"N-02","concurrency":20,"availableUnits":1,"samples":20,"statusCounts":{"201":1,"409":19},"latencyMs":{"p50":170.62,"p95":176.2,"p99":177.15}}
+  ✓  1 src/performance/holds.spec.ts:7:1 › N-02 twenty simultaneous holds for the last unit record p95 and preserve persisted capacity (420ms)
+{"testId":"PERF-01","startedAt":"2026-11-17T19:54:49.793Z","completedAt":"2026-11-17T19:56:49.841Z","exactCommand":"pnpm test:performance","outputPath":"/Users/pranavmk/Documents/Codex/2026-11-17/software-testing-team-responses-1-xlsx-2/outputs/Software-Testing-Portfolio/tests/test-results/api/performance-search-PERF-01-7cd6e-ainst-the-isolated-database/search-load.json","environment":{"node":"v26.8.2","pnpm":"pnpm@11.25.0","operatingSystem":"darwin 27.2.0 arm64","cpuModel":["Apple M1"],"logicalCpuCount":8,"totalMemoryBytes":17179869184,"postgresVersion":"17.12","prismaClientVersion":"6.19.3","playwrightVersion":"1.65.1"},"workload":{"version":"search-load-v1","seed":{"source":"apps/api/src/seed.ts","hotels":3,"roomTypes":6},"endpoint":"GET /api/v1/hotels","query":{"city":"Bengaluru","checkIn":"2026-11-21","checkOut":"2026-11-23","guests":2,"rooms":1},"concurrentClients":50,"targetDurationMs":120000,"actualDurationMs":120021,"totalRequests":47461},"results":{"successfulRequests":47461,"errors":0,"errorRate":0,"requestsPerSecond":395.4384821439764,"p50Ms":74.3,"p95Ms":225.47,"p99Ms":262.69,"proposedP95BudgetMs":800,"withinProposedP95Budget":true,"errorSamples":[]}}
+  ✓  2 src/performance/search.spec.ts:14:1 › PERF-01 50 concurrent clients search for two minutes against the isolated database (2.0m)
+
+  2 passed (2.1m)

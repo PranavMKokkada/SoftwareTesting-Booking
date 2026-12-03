@@ -1,0 +1,214 @@
+$ stryker run --mutate src/domain.ts
+[32m19:07:10 (94778) INFO ProjectReader[39m Found 1 of 26 file(s) to be mutated.
+[32m19:07:10 (94778) INFO Instrumenter[39m Instrumented 1 source file(s) with 220 mutant(s)
+[32m19:07:11 (94778) INFO ConcurrencyTokenProvider[39m Creating 7 test runner process(es).
+[32m19:07:11 (94778) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m19:07:11 (94778) INFO DryRunExecutor[39m Initial test run succeeded. Ran 22 tests in 0 seconds (net 20.366004000000146 ms, overhead 155.63399599999985 ms).
+
+All tests/domain.test.ts
+  ✓ hotel date rules accepts the inclusive check-in and exclusive checkout range [line 28] (killed 46)
+  ✓ hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02 [line 41] (killed 6)
+  ✓ hotel date rules rejects invalid stay 2026-12-02 to 2026-12-02 [line 41] (killed 7)
+  ✓ hotel date rules rejects invalid stay 2026-12-02 to 2026-12-18 [line 41] (killed 1)
+  ~ hotel date rules rejects invalid stay 2026-12-01 to 2026-12-03 [line 41] (covered 63)
+  ✓ hotel date rules rejects invalid stay 2027-05-31 to 2027-06-01 [line 41] (killed 1)
+  ✓ hotel date rules parses strict ISO calendar dates and rejects malformed or impossible dates [line 45] (killed 6)
+  ✓ hotel date rules uses Asia/Kolkata dates at midnight and at the 180-day boundary [line 52] (killed 2)
+  ✓ integer paise pricing rounds half up and returns the complete documented quote [line 68] (killed 42)
+  ✓ integer paise pricing multiplies room inventory into a copied quote snapshot [line 94] (killed 1)
+  ✓ integer paise pricing accepts the room-count and stay-length limits [line 110] (killed 4)
+  ✓ integer paise pricing rejects invalid room counts and stay lengths [line 115] (killed 14)
+  ✓ integer paise pricing rejects invalid rates, amounts, coupons and half-up inputs [line 123] (killed 22)
+  ✓ refund cutoff and booking transitions refunds at the exact cutoff but not one millisecond later [line 147] (killed 8)
+  ✓ refund cutoff and booking transitions allows only the defined state transitions [line 154] (killed 25)
+  ✓ idempotency keys accepts values at both supported length boundaries [line 170] (killed 8)
+  ✓ idempotency keys rejects invalid key undefined [line 176] (killed 7)
+  ~ idempotency keys rejects invalid key null [line 176] (covered 13)
+  ~ idempotency keys rejects invalid key 42 [line 176] (covered 13)
+  ✓ idempotency keys rejects invalid key [line 176] (killed 1)
+  ~ idempotency keys rejects invalid key 1234567 [line 176] (covered 16)
+  ✓ idempotency keys rejects invalid key kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk [line 176] (killed 1)
+
+[Survived] StringLiteral
+src/domain.ts:10:17
+-       this.name = "DomainError";
++       this.name = "";
+Tests ran:
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-18
+  and 12 more tests!
+
+
+[Survived] ConditionalExpression
+src/domain.ts:17:7
+-     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
++     if (false) {
+Tests ran:
+    hotel date rules accepts the inclusive check-in and exclusive checkout range
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-02
+  and 6 more tests!
+
+
+[Survived] Regex
+src/domain.ts:17:8
+-     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
++     if (!/^\d{4}-\d{2}-\d{2}/.test(value)) {
+Tests ran:
+    hotel date rules accepts the inclusive check-in and exclusive checkout range
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-02
+  and 6 more tests!
+
+
+[Survived] Regex
+src/domain.ts:17:8
+-     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
++     if (!/\d{4}-\d{2}-\d{2}$/.test(value)) {
+Tests ran:
+    hotel date rules accepts the inclusive check-in and exclusive checkout range
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-02
+  and 6 more tests!
+
+
+[Survived] BlockStatement
+src/domain.ts:17:43
+-     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+-       throw new DomainError("INVALID_DATE", "Use a valid YYYY-MM-DD date.");
+-     }
++     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {}
+Tests ran:
+    hotel date rules parses strict ISO calendar dates and rejects malformed or impossible dates
+
+
+[Survived] StringLiteral
+src/domain.ts:18:43
+-       throw new DomainError("INVALID_DATE", "Use a valid YYYY-MM-DD date.");
++       throw new DomainError("INVALID_DATE", "");
+Tests ran:
+    hotel date rules parses strict ISO calendar dates and rejects malformed or impossible dates
+
+
+[Survived] StringLiteral
+src/domain.ts:22:43
+-       throw new DomainError("INVALID_DATE", "Use a valid YYYY-MM-DD date.");
++       throw new DomainError("INVALID_DATE", "");
+Tests ran:
+    hotel date rules parses strict ISO calendar dates and rejects malformed or impossible dates
+
+
+[Survived] OptionalChaining
+src/domain.ts:34:34
+-     const part = (type: string) => parts.find((entry) => entry.type === type)?.value;
++     const part = (type: string) => parts.find(entry => entry.type === type).value;
+Tests ran:
+    hotel date rules accepts the inclusive check-in and exclusive checkout range
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-03
+  and 2 more tests!
+
+
+[Survived] StringLiteral
+src/domain.ts:43:43
+-       throw new DomainError("INVALID_STAY", "A stay must be between 1 and 14 nights.");
++       throw new DomainError("INVALID_STAY", "");
+Tests ran:
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-02 to 2026-12-18
+
+
+[Survived] StringLiteral
+src/domain.ts:47:47
+-       throw new DomainError("INVALID_CHECK_IN", "Check-in must be 1 to 180 days from today.");
++       throw new DomainError("INVALID_CHECK_IN", "");
+Tests ran:
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-02
+    hotel date rules rejects invalid stay 2026-12-01 to 2026-12-03
+    hotel date rules rejects invalid stay 2027-05-31 to 2027-06-01
+  and 1 more test!
+
+
+[Survived] StringLiteral
+src/domain.ts:54:45
+-       throw new DomainError("INVALID_AMOUNT", "Amount must be a non-negative safe integer.");
++       throw new DomainError("INVALID_AMOUNT", "");
+Tests ran:
+    integer paise pricing rejects invalid rates, amounts, coupons and half-up inputs
+
+
+[Survived] StringLiteral
+src/domain.ts:61:44
+-       throw new DomainError("INVALID_QUOTE", "The room count or stay length is invalid.");
++       throw new DomainError("INVALID_QUOTE", "");
+Tests ran:
+    integer paise pricing rejects invalid room counts and stay lengths
+
+
+[Survived] StringLiteral
+src/domain.ts:64:43
+-       throw new DomainError("INVALID_RATE", "Nightly rates must be non-negative integer paise.");
++       throw new DomainError("INVALID_RATE", "");
+Tests ran:
+    integer paise pricing rejects invalid rates, amounts, coupons and half-up inputs
+
+
+[Survived] StringLiteral
+src/domain.ts:68:45
+-       throw new DomainError("INVALID_COUPON", "This coupon is not valid.");
++       throw new DomainError("INVALID_COUPON", "");
+Tests ran:
+    integer paise pricing rejects invalid rates, amounts, coupons and half-up inputs
+
+
+[Survived] BlockStatement
+src/domain.ts:71:45
+-     if (!Number.isSafeInteger(subtotalPaise)) {
+-       throw new DomainError("INVALID_AMOUNT", "The quote exceeds the supported amount.");
+-     }
++     if (!Number.isSafeInteger(subtotalPaise)) {}
+Tests ran:
+    integer paise pricing rejects invalid rates, amounts, coupons and half-up inputs
+
+
+[Survived] ConditionalExpression
+src/domain.ts:71:7
+-     if (!Number.isSafeInteger(subtotalPaise)) {
++     if (false) {
+Tests ran:
+    integer paise pricing rounds half up and returns the complete documented quote
+    integer paise pricing multiplies room inventory into a copied quote snapshot
+    integer paise pricing accepts the room-count and stay-length limits
+  and 1 more test!
+
+
+[Survived] StringLiteral
+src/domain.ts:72:45
+-       throw new DomainError("INVALID_AMOUNT", "The quote exceeds the supported amount.");
++       throw new DomainError("INVALID_AMOUNT", "");
+Tests ran:
+    integer paise pricing rejects invalid rates, amounts, coupons and half-up inputs
+
+
+[Survived] StringLiteral
+src/domain.ts:102:55
+-       throw new DomainError("IDEMPOTENCY_KEY_REQUIRED", "A valid Idempotency-Key header is required.", 400);
++       throw new DomainError("IDEMPOTENCY_KEY_REQUIRED", "", 400);
+Tests ran:
+    idempotency keys rejects invalid key undefined
+    idempotency keys rejects invalid key null
+    idempotency keys rejects invalid key 42
+  and 3 more tests!
+
+
+Ran 1.87 tests per mutant on average.
+-----------|------------------|----------|-----------|------------|----------|----------|
+           | % Mutation score |          |           |            |          |          |
+File       |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+-----------|--------|---------|----------|-----------|------------|----------|----------|
+All files  |  91.82 |   91.82 |      202 |         0 |         18 |        0 |        0 |
+ domain.ts |  91.82 |   91.82 |      202 |         0 |         18 |        0 |        0 |
+-----------|--------|---------|----------|-----------|------------|----------|----------|
+[32m19:07:18 (94778) INFO HtmlReporter[39m Your report can be found at: file:///Users/pranavmk/Documents/Codex/2026-11-17/software-testing-team-responses-1-xlsx-2/outputs/Software-Testing-Portfolio/apps/api/reports/mutation/mutation.html
+[32m19:07:18 (94778) INFO MutationTestExecutor[39m Done in 8 seconds.

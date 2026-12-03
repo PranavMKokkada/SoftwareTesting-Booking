@@ -1,0 +1,28 @@
+<testsuites id="" name="" tests="12" failures="0" skipped="0" errors="0" time="6.3887290000000005">
+<testsuite name="integration/booking-lifecycle.spec.ts" timestamp="2026-11-17T19:11:56.276Z" hostname="" tests="12" failures="0" skipped="0" time="2.676" errors="0">
+<testcase name="B-01 hold stores the exact three-night quote and reserves every persisted night" classname="integration/booking-lifecycle.spec.ts" time="0.292">
+</testcase>
+<testcase name="B-14 and B-15 hold idempotency replays once and rejects a changed payload" classname="integration/booking-lifecycle.spec.ts" time="0.156">
+</testcase>
+<testcase name="P-02 decline remains retryable and P-01 success moves held units to sold exactly once" classname="integration/booking-lifecycle.spec.ts" time="0.185">
+</testcase>
+<testcase name="P-06 concurrent payment retries with the same key produce one persisted payment" classname="integration/booking-lifecycle.spec.ts" time="0.335">
+</testcase>
+<testcase name="P-07 timeout is idempotent, retains the hold, and permits a fresh-key retry" classname="integration/booking-lifecycle.spec.ts" time="0.271">
+</testcase>
+<testcase name="C-01/C-02/C-03 refunds honor the exact 24-hour cutoff and cancellation releases inventory once" classname="integration/booking-lifecycle.spec.ts" time="0.285">
+</testcase>
+<testcase name="C-07 repeated cancellation replays its result without a second inventory release" classname="integration/booking-lifecycle.spec.ts" time="0.201">
+</testcase>
+<testcase name="I-13 simultaneous hold expiry runs release each held unit at most once" classname="integration/booking-lifecycle.spec.ts" time="0.188">
+</testcase>
+<testcase name="I-10 test-injected second-night database failure rolls back the first-night update" classname="integration/booking-lifecycle.spec.ts" time="0.161">
+</testcase>
+<testcase name="P-10 test-injected inventory failure rolls back payment and confirmation" classname="integration/booking-lifecycle.spec.ts" time="0.187">
+</testcase>
+<testcase name="C-10 test-injected booking failure rolls back cancellation inventory release" classname="integration/booking-lifecycle.spec.ts" time="0.187">
+</testcase>
+<testcase name="X-01 foreign users cannot read, pay, or cancel another user&apos;s booking" classname="integration/booking-lifecycle.spec.ts" time="0.228">
+</testcase>
+</testsuite>
+</testsuites>

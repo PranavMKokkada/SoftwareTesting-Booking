@@ -1,0 +1,134 @@
+<testsuites id="" name="" tests="22" failures="0" skipped="1" errors="0" time="56.064397">
+<testsuite name="reservation-flow.spec.ts" timestamp="2026-11-17T18:50:23.055Z" hostname="chromium" tests="11" failures="0" skipped="0" time="21.429" errors="0">
+<testcase name="U-01/U-06 desktop guest searches, retries a timeout, confirms and cancels" classname="reservation-flow.spec.ts" time="5.297">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-chromium/attachments/01-home-desktop-png-d70c01bc724859cf28e16a112c54812933c4a95d.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-chromium/attachments/03-search-results-png-93afffb5a782a7da404965d127f16eef91280db4.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-chromium/attachments/04-checkout-start-png-ecda5191514d5526e79d351d969dae4e2bf957a5.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-chromium/attachments/05-checkout-hold-png-f0e925e022c5314067be81f7b06409ffcc1fa3a7.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-chromium/attachments/05b-timeout-retry-png-5729c6ec08c5025299d2d2dd8106c4b4fbc6842b.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-chromium/attachments/06-confirmation-png-2b23e73d0dd177b8d3401687407265ee73019d18.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-chromium/attachments/07-my-bookings-png-47e568b5b9cf03c2836a7a5a194f7cec3f862d53.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="U-02 mobile viewport 390px has no horizontal overflow" classname="reservation-flow.spec.ts" time="0.471">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../e2e/reservation-flow-U-02-mobi-f11bd--has-no-horizontal-overflow-chromium/attachments/02-home-mobile-png-eaab81abb9ebe28cea997a444fc40842e4c52637.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="U-03 keyboard can move through authentication and booking" classname="reservation-flow.spec.ts" time="2.99">
+</testcase>
+<testcase name="U-04 form labels connect validation errors to the field and alert" classname="reservation-flow.spec.ts" time="0.5">
+</testcase>
+<testcase name="U-06 empty, network retry, timeout and test-injected conflict show distinct states" classname="reservation-flow.spec.ts" time="1.556">
+</testcase>
+<testcase name="U-07 expired holds stop offering payment while the checkout is open" classname="reservation-flow.spec.ts" time="4.304">
+</testcase>
+<testcase name="U-08 cancellation dialog exposes refund policy and dismisses with Escape" classname="reservation-flow.spec.ts" time="1.049">
+</testcase>
+<testcase name="U-09 search, login and booking history smoke across configured browsers" classname="reservation-flow.spec.ts" time="1.348">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../e2e/reservation-flow-U-09-sear-2a526--across-configured-browsers-chromium/attachments/09-chromium-booking-history-png-746b414cd28f6ac88df150ad43927243b3a75c75.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="U-10 desktop and mobile screenshots show key content without clipping" classname="reservation-flow.spec.ts" time="0.679">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../e2e/reservation-flow-U-10-desk-1c2c9-ey-content-without-clipping-chromium/attachments/10-desktop-png-7a3634d9bf245aea892899b34dd49aa143514fbc.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-10-desk-1c2c9-ey-content-without-clipping-chromium/attachments/10-mobile-png-89f4fa298766e43c6ae2e0b966878fafc7f5cb22.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="administrator can open management and inventory workflows" classname="reservation-flow.spec.ts" time="1.444">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../e2e/reservation-flow-administr-d0900-ent-and-inventory-workflows-chromium/attachments/08-admin-inventory-png-b5390b5f0e4700173f13dfc7d016a647ebe67d6d.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="U-05 @a11y key pages have no critical or serious axe violations" classname="reservation-flow.spec.ts" time="1.791">
+</testcase>
+</testsuite>
+<testsuite name="reservation-flow.spec.ts" timestamp="2026-11-17T18:50:23.055Z" hostname="webkit" tests="11" failures="0" skipped="1" time="27.219" errors="0">
+<testcase name="U-01/U-06 desktop guest searches, retries a timeout, confirms and cancels" classname="reservation-flow.spec.ts" time="5.78">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-webkit/attachments/01-home-desktop-png-19a9c198e9c675db093ad5ef165bb78354618a10.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-webkit/attachments/03-search-results-png-3654459ed390eddbd9c372b7772a6894d75bf7e1.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-webkit/attachments/04-checkout-start-png-a3233bc3a2c634f5cdd2dff83167e95bff69c25a.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-webkit/attachments/05-checkout-hold-png-398c5e07a86e0c259532f393e6d9d432290961d4.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-webkit/attachments/05b-timeout-retry-png-d712c6858309f9e17830c0da063d512a57d704de.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-webkit/attachments/06-confirmation-png-05cc36ed1d4dd44c1a4a2e49c06db96f8298e98e.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-01-U-06-39437-imeout-confirms-and-cancels-webkit/attachments/07-my-bookings-png-957378b6f1fc84dfebd9bf93617785a896a161d8.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="U-02 mobile viewport 390px has no horizontal overflow" classname="reservation-flow.spec.ts" time="0.7">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../e2e/reservation-flow-U-02-mobi-f11bd--has-no-horizontal-overflow-webkit/attachments/02-home-mobile-png-44d47977f2295c51f221a9a87bcc2a22e6d878f4.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="U-03 keyboard can move through authentication and booking" classname="reservation-flow.spec.ts">
+<properties>
+<property name="skip" value="BLOCKED: On this macOS WebKit runtime, Tab from Password moved focus to body instead of the submit button; rerun when WebKit keyboard access includes buttons.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="U-04 form labels connect validation errors to the field and alert" classname="reservation-flow.spec.ts" time="0.701">
+</testcase>
+<testcase name="U-06 empty, network retry, timeout and test-injected conflict show distinct states" classname="reservation-flow.spec.ts" time="1.79">
+</testcase>
+<testcase name="U-07 expired holds stop offering payment while the checkout is open" classname="reservation-flow.spec.ts" time="9.691">
+</testcase>
+<testcase name="U-08 cancellation dialog exposes refund policy and dismisses with Escape" classname="reservation-flow.spec.ts" time="1.278">
+</testcase>
+<testcase name="U-09 search, login and booking history smoke across configured browsers" classname="reservation-flow.spec.ts" time="1.681">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../e2e/reservation-flow-U-09-sear-2a526--across-configured-browsers-webkit/attachments/09-webkit-booking-history-png-1f36694c1365098f035181ab117ec277e8235dbe.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="U-10 desktop and mobile screenshots show key content without clipping" classname="reservation-flow.spec.ts" time="0.985">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../e2e/reservation-flow-U-10-desk-1c2c9-ey-content-without-clipping-webkit/attachments/10-desktop-png-bd0c8bff2f013df7140ff9506d45913b72967b69.png]]
+
+[[ATTACHMENT|../e2e/reservation-flow-U-10-desk-1c2c9-ey-content-without-clipping-webkit/attachments/10-mobile-png-f2cfd0c1687ecde2c7bbec38eef0eeb7fcbf0a4b.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="administrator can open management and inventory workflows" classname="reservation-flow.spec.ts" time="1.783">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../e2e/reservation-flow-administr-d0900-ent-and-inventory-workflows-webkit/attachments/08-admin-inventory-png-2fd0e067aa012722c46e8fab686bb340b4c22323.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="U-05 @a11y key pages have no critical or serious axe violations" classname="reservation-flow.spec.ts" time="2.45">
+</testcase>
+</testsuite>
+</testsuites>

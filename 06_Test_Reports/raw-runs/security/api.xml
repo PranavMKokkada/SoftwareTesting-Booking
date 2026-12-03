@@ -1,0 +1,30 @@
+<testsuites id="" name="" tests="12" failures="0" skipped="0" errors="0" time="65.055347">
+<testsuite name="api/security-coverage.spec.ts" timestamp="2026-11-17T20:07:57.328Z" hostname="" tests="7" failures="0" skipped="0" time="60.918" errors="0">
+<testcase name="A-07 login abuse is rate limited by IP and normalized account" classname="api/security-coverage.spec.ts" time="60.244">
+</testcase>
+<testcase name="A-09 idle expiry is valid 1ms before and rejected 1ms after" classname="api/security-coverage.spec.ts" time="0.142">
+</testcase>
+<testcase name="A-10 absolute session expiry is enforced independently of activity" classname="api/security-coverage.spec.ts" time="0.124">
+</testcase>
+<testcase name="X-02 registration cannot elevate role through a client payload" classname="api/security-coverage.spec.ts" time="0.12">
+</testcase>
+<testcase name="X-08 oversized JSON is rejected safely without registration" classname="api/security-coverage.spec.ts" time="0.051">
+</testcase>
+<testcase name="X-11 auth DTO exposes only explicit public user fields" classname="api/security-coverage.spec.ts" time="0.092">
+</testcase>
+<testcase name="D-08 administrator mutation records actor and before/after audit data" classname="api/security-coverage.spec.ts" time="0.145">
+</testcase>
+</testsuite>
+<testsuite name="security/errors.spec.ts" timestamp="2026-11-17T20:07:57.328Z" hostname="" tests="5" failures="0" skipped="0" time="0.233" errors="0">
+<testcase name="X-06 malformed session cookie is rejected" classname="security/errors.spec.ts" time="0.027">
+</testcase>
+<testcase name="unknown-route errors do not disclose stack or database details" classname="security/errors.spec.ts" time="0.024">
+</testcase>
+<testcase name="X-12 malformed JSON does not mutate state" classname="security/errors.spec.ts" time="0.025">
+</testcase>
+<testcase name="X-05 unsafe cookie-authenticated requests reject a foreign origin" classname="security/errors.spec.ts" time="0.078">
+</testcase>
+<testcase name="X-06 a forged value for the real session cookie is not accepted" classname="security/errors.spec.ts" time="0.079">
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,50 @@
+$ pnpm --filter @hotel/api test:coverage && pnpm --filter @hotel/tests test:coverage
+$ vitest run src/domain.test.ts --coverage
+
+ RUN  v4.1.12 /Users/pranavmk/Documents/Codex/2026-11-17/software-testing-team-responses-1-xlsx-2/outputs/Software-Testing-Portfolio/apps/api
+      Coverage enabled with v8
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  00:30:21
+   Duration  195ms (transform 28ms, setup 0ms, import 40ms, tests 20ms, environment 0ms)
+
+ % Coverage report from v8
+-----------|---------|----------|---------|---------|------------------------
+File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s      
+-----------|---------|----------|---------|---------|------------------------
+All files  |    84.9 |    81.81 |   92.85 |   83.33 |                        
+ domain.ts |    84.9 |    81.81 |   92.85 |   83.33 | 18,22,54,61,64,101-104 
+-----------|---------|----------|---------|---------|------------------------
+
+=============================== Coverage summary ===============================
+Statements   : 84.9% ( 45/53 )
+Branches     : 81.81% ( 45/55 )
+Functions    : 92.85% ( 13/14 )
+Lines        : 83.33% ( 40/48 )
+================================================================================
+$ vitest run --config vitest.config.ts --coverage
+
+ RUN  v4.1.12 /Users/pranavmk/Documents/Codex/2026-11-17/software-testing-team-responses-1-xlsx-2/outputs/Software-Testing-Portfolio/tests
+      Coverage enabled with v8
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:30:22
+   Duration  241ms (transform 35ms, setup 0ms, import 108ms, tests 5ms, environment 0ms)
+
+ % Coverage report from v8
+----------|---------|----------|---------|---------|-------------------
+File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------|---------|----------|---------|---------|-------------------
+All files |       0 |        0 |       0 |       0 |                   
+----------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : Unknown% ( 0/0 )
+Branches     : Unknown% ( 0/0 )
+Functions    : Unknown% ( 0/0 )
+Lines        : Unknown% ( 0/0 )
+================================================================================
