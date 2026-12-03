@@ -60,7 +60,7 @@ Coverage and mutation numbers apply only to `apps/api/src/domain.ts`; the `@hote
 
 Firefox could not launch on this macOS runner (`Could not find profile folder`); the selected Firefox test body did not run. U-03's WebKit keyboard-focus case remains blocked; Chromium U-03 passed. The rest of the configured final E2E run passed. The full dependency audit remains non-zero because of the high development-only advisory [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf); production-only audit is clean.
 
-GitHub Actions configuration is present in [`.github/workflows/validate.yml`](../.github/workflows/validate.yml) and parsed locally. No Git remote is configured, so there is no pushed commit or GitHub Actions run to report. The working tree has no commit SHA.
+GitHub Actions configuration is present in [`.github/workflows/validate.yml`](../.github/workflows/validate.yml). The local results in this summary were recorded independently of GitHub Actions; consult the repository's Actions tab for CI run status.
 
 ## Demo and artifacts
 

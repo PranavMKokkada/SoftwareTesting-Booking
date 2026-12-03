@@ -3,7 +3,8 @@
 **Subject:** Software Testing  
 **Project:** Hotel Reservation and Booking System  
 **Team:** Pranav Sreeharsha (1MS23IS093), Pranav M K (1MS23IS092)  
-**Repository:** `Software-Testing-Portfolio`  
+**Repository:** `SoftwareTesting-Booking`
+
 **Status date:** 18 November 2026
 
 ## 1. Project purpose
@@ -11,16 +12,6 @@
 StayWise is a locally runnable hotel reservation application created to demonstrate how software testing is applied throughout a project. The work includes requirements, risk analysis, test design, automation, execution, defect correction, regression testing, evidence, and a final release assessment.
 
 The system uses fictional hotels, synthetic users, and a deterministic fake payment service. It does not connect to real hotels or payment providers and never accepts card, bank, or UPI credentials.
-
-### Repository location
-
-The current local repository is stored at:
-
-```text
-/Users/pranavmk/Downloads/Software-Testing-Portfolio
-```
-
-The folder is a local Git repository named `Software-Testing-Portfolio`. At the status date above, no Git remote is configured, so this copy has not been pushed to GitHub and no GitHub Actions run can be claimed. The project includes a GitHub Actions workflow for future use.
 
 ## 2. What the application does
 
@@ -62,7 +53,7 @@ flowchart LR
 
 | Testing activity | How it appears in this repository |
 |---|---|
-| Requirements analysis | `docs/Requirements.md` defines FR-01 through FR-16 and the core business rules. `docs/reference/Source_Interpretation.md` explains how the attached blueprint and catalog were treated as specification inputs, not as evidence that a feature works. |
+| Requirements analysis | `docs/Requirements.md` defines FR-01 through FR-16 and the core business rules. The blueprint is retained as a specification; execution evidence is recorded separately in the test ledger and reports. |
 | Test planning and risk analysis | `01_Test_Plan/Test_Plan.md`, `Risk_Register.md`, and `Test_Environment.md` define scope, risks, environment, entry/exit criteria, and acceptance gates. Inventory overbooking, duplicate release, and unauthorized booking access receive high priority. |
 | Traceability | `02_Test_Case_Design/RTM.csv` maps requirements to test cases. `Test_Case_Catalog_Initial.csv` preserves the supplied 120-case inventory; `Test_Case_Catalog.csv` adds design and execution fields. |
 | Test design | Equivalence classes, boundary values, decision tables, state transitions, and pairwise combinations are documented under `02_Test_Case_Design/`. They help select tests systematically instead of relying only on typical examples. |
@@ -173,21 +164,20 @@ Suggested order for a faculty review:
 4. Open the execution ledger and show the difference between `PASS`, `BLOCKED`, and `NOT RUN`.
 5. Show the coverage and mutation scope, the fixed defect reports, and the documented limitations.
 
-The `docs/Demo_Runbook.md` provides a timed walkthrough. `docs/Viva.md` contains preparation questions. The [Test Inventory and Applied Methods](TEST_INVENTORY_AND_METHODS.md) file maps techniques to test source files and evidence. The report evidence, browser outputs, and genuine application screenshots are linked from the portfolio folders below.
+The [Demo Runbook](Demo_Runbook.md) provides a timed walkthrough. [Viva preparation](Viva.md) contains review questions. [Test Inventory and Applied Methods](Test_Inventory_and_Methods.md) maps techniques to test source files and evidence. The report evidence, browser outputs, and application screenshots are linked from the portfolio folders below.
 
 ## 11. Portfolio navigation
 
 | Path | What to show |
 |---|---|
-| [`README.md`](README.md) | Project overview, setup, and short repository map. |
-| [`TEST_INVENTORY_AND_METHODS.md`](TEST_INVENTORY_AND_METHODS.md) | Applied EP, BVA, statement coverage, branch coverage, suite purposes, test files, results, and evidence. |
-| [`AGENTS.md`](AGENTS.md) | Engineering contract and business invariants. |
-| [`Architecture`](docs/Architecture.md), [`API`](docs/API.md), [`Requirements`](docs/Requirements.md) | Architecture, route contracts, requirements, and domain rules. |
-| [`01_Test_Plan/`](01_Test_Plan/) | Test scope, risk register, and environment. |
-| [`02_Test_Case_Design/`](02_Test_Case_Design/) | Original and expanded catalog, `RTM.csv`, and test-design techniques. |
-| [`03_Test_Execution/`](03_Test_Execution/) | Per-case execution log and reconciled JSON evidence record. |
-| [`04_Defect_Reports/`](04_Defect_Reports/) | Reproduction, root cause, fixes, regression results, and evidence limits. |
-| [`05_Test_Automation/`](05_Test_Automation/) | Suite commands, purposes, and evidence handling. |
-| [`06_Test_Reports/`](06_Test_Reports/) | Final summary, raw runs, JUnit/HTML reports, performance, security, coverage, and mutation results. |
-| [`07_Screenshots/`](07_Screenshots/) | Screenshots from the application and reports. |
-| [`Conclusion.md`](Conclusion.md) | Final academic and release-readiness assessment. |
+| [`README.md`](../README.md) | Project overview, setup, and repository map. |
+| [`Test_Inventory_and_Methods.md`](Test_Inventory_and_Methods.md) | Applied test-design methods, suites, source files, results, and evidence. |
+| [`Architecture.md`](Architecture.md), [`API.md`](API.md), [`Requirements.md`](Requirements.md) | Architecture, route contracts, requirements, and domain rules. |
+| [`01_Test_Plan/`](../01_Test_Plan/) | Test scope, risk register, and environment. |
+| [`02_Test_Case_Design/`](../02_Test_Case_Design/) | Original and expanded catalog, `RTM.csv`, and test-design techniques. |
+| [`03_Test_Execution/`](../03_Test_Execution/) | Per-case execution log and reconciled JSON evidence record. |
+| [`04_Defect_Reports/`](../04_Defect_Reports/) | Reproduction, root cause, fixes, regression results, and evidence limits. |
+| [`05_Test_Automation/`](../05_Test_Automation/) | Suite commands, purposes, and evidence handling. |
+| [`06_Test_Reports/`](../06_Test_Reports/) | Final summary, raw runs, JUnit/HTML reports, performance, security, coverage, and mutation results. |
+| [`07_Screenshots/`](../07_Screenshots/) | Screenshots from the application and reports. |
+| [`Conclusion.md`](../Conclusion.md) | Final academic and release-readiness assessment. |

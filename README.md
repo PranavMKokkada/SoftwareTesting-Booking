@@ -1,4 +1,4 @@
-# Software-Testing-Portfolio — StayWise
+# StayWise — Software Testing Portfolio
 
 ## Project identity
 
@@ -6,7 +6,7 @@
 |---|---|
 | Subject | Software Testing |
 | Application | Hotel Reservation and Booking System |
-| Repository name | `Software-Testing-Portfolio` |
+| Repository name | `SoftwareTesting-Booking` |
 | Team member | Pranav Sreeharsha — 1MS23IS093 |
 | Team member | Pranav M K — 1MS23IS092 |
 
@@ -18,15 +18,15 @@ The application uses Next.js, Fastify, Zod, PostgreSQL and Prisma. It supports h
 
 No real card, bank, UPI or payment credentials are collected. The fee is a demonstration service fee, not a tax. Seed data and accounts are fictional.
 
-For a faculty-facing explanation of the repository, architecture, software testing concepts, executed suites, evidence, and limitations, see [Software Testing Project Guide](SOFTWARE_TESTING_PROJECT_GUIDE.md). For the applied black-box and white-box methods plus a source-by-source test inventory, see [Test Inventory and Applied Methods](TEST_INVENTORY_AND_METHODS.md) or [its PDF copy](output/pdf/StayWise_All_Tests_Inventory.pdf).
+For a faculty-facing explanation of the repository, architecture, software testing concepts, executed suites, evidence, and limitations, see [Project Guide](docs/Project_Guide.md). For the applied black-box and white-box methods plus a source-by-source test inventory, see [Test Inventory and Applied Methods](docs/Test_Inventory_and_Methods.md) or [its PDF copy](output/pdf/StayWise_All_Tests_Inventory.pdf).
 
 ## Status and evidence integrity
 
 The integrated application builds and runs locally. The supplied 120-case inventory is preserved at [02_Test_Case_Design/Test_Case_Catalog_Initial.csv](02_Test_Case_Design/Test_Case_Catalog_Initial.csv); the final ledger records 71 `PASS`, 2 `BLOCKED`, 47 `NOT RUN`, and no `FAIL` or `SKIPPED` cases. Browser and database evidence is retained under `06_Test_Reports/` and `07_Screenshots/`. See [06_Test_Reports/Summary.md](06_Test_Reports/Summary.md) for executed commands, measured results, and limitations.
 
-The local faculty demo is usable. The project is not a production security release: a development-only high-severity `picomatch` advisory remains unpatched upstream, Firefox could not launch in this environment, and 47 catalogue cases remain unexecuted. No Git remote is configured, so the included GitHub Actions workflow has not run on GitHub.
+The local faculty demo is usable. The project is not a production security release: a development-only high-severity `picomatch` advisory remains unpatched upstream, Firefox could not launch in this environment, and 47 catalogue cases remain unexecuted. GitHub Actions is configured in `.github/workflows/validate.yml`; its run status is available in the repository's Actions tab. Local test evidence is summarized in [06_Test_Reports/Summary.md](06_Test_Reports/Summary.md).
 
-The design blueprint is included under `docs/reference/`. It is a specification, not proof of working features, test results, defects or screenshots. Read [docs/reference/Source_Interpretation.md](docs/reference/Source_Interpretation.md) for source precedence and [AGENTS.md](AGENTS.md) for the engineering contract.
+The design blueprint is included under `docs/reference/`. It is a specification, not proof of working features, test results, defects or screenshots.
 
 ## Run locally
 

@@ -22,7 +22,7 @@ API_ORIGIN=http://127.0.0.1:4000 pnpm --filter @hotel/web exec next dev --port 3
 
 Open [http://localhost:3001](http://localhost:3001). Confirm the API at [http://127.0.0.1:4000/health/ready](http://127.0.0.1:4000/health/ready). The customer/admin demo credentials are in local `.env`; keep them private. On this run, the home page and a hotel search through the Next.js API proxy both returned HTTP 200.
 
-For the full test source map and EP, BVA, statement-coverage, and branch-coverage evidence, see [Test Inventory and Applied Methods](../TEST_INVENTORY_AND_METHODS.md).
+For the full test source map and EP, BVA, statement-coverage, and branch-coverage evidence, see [Test Inventory and Applied Methods](Test_Inventory_and_Methods.md).
 
 ## Exact faculty walkthrough
 
@@ -31,7 +31,7 @@ For the full test source map and EP, BVA, statement-coverage, and branch-coverag
 3. Go to `/login` and sign in with the synthetic customer credentials in `.env`, or register a synthetic `example.test` account. Create the hold and select simulated `SUCCESS`; show the confirmation receipt.
 4. Open `/my-bookings` and show the confirmed reservation. Cancel it through the confirmation dialog and explain the full-refund/zero-refund 24-hour rule. Use only synthetic data.
 5. Sign out and sign in with the synthetic administrator credentials in `.env`. Open `/admin`, show the hotel/room inventory, and point out the audit log. Do not change inventory unless you intend to demonstrate that workflow.
-6. Open `TEST_INVENTORY_AND_METHODS.md`. Explain equivalence partitioning and boundary-value analysis from the API cases, then statement and branch coverage from `domain.ts`. Show the 120-case ledger and state that unrun/blocked cases remain so.
+6. Open `Test_Inventory_and_Methods.md`. Explain equivalence partitioning and boundary-value analysis from the API cases, then statement and branch coverage from `domain.ts`. Show the 120-case ledger and state that unrun/blocked cases remain so.
 7. Show the concurrency report for the 20 simultaneous last-room requests, followed by coverage, mutation, security, and defect evidence. End with the documented limitations and local-only release decision.
 
 The customer and administrator logins plus the admin hotel listing were smoke-checked through the running web proxy without printing credentials. See `06_Test_Reports/raw-runs/downloads-verification/live-auth-admin-smoke.log`.

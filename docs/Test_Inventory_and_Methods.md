@@ -32,7 +32,7 @@ EP and BVA are black-box here because the selected cases send inputs through pub
 |---|---|---|---|
 | Unit — `pnpm test:unit` | `apps/api/src/domain.test.ts`; `tests/src/unit/contracts.test.ts` | Test date rules, pricing and rounding, refund boundaries, state transitions, idempotency-key validation, and shared contracts in isolation. | API 22/22 and shared package 3/3 passed. The latest coverage run reran both suites successfully. |
 | Integration — `pnpm test:integration` | `tests/src/integration/database-integration.test.ts`; `booking-lifecycle.spec.ts`; `critical-invariants.spec.ts` | Exercise Fastify with real PostgreSQL; verify persisted booking, inventory, payment, rollback, expiry, cancellation, and ownership effects. | Database lifecycle 2/2 and API lifecycle 19/19 passed in the recorded final run. |
-| API — `pnpm test:api` | `tests/src/api/admin-invariants.spec.ts`; `auth.spec.ts`; `search.spec.ts`; `security-coverage.spec.ts` | Validate HTTP contracts, input rejection, auth/session behavior, search boundaries, authorization, and admin inventory rules. | Latest run from Downloads: 29/29 passed. |
+| API — `pnpm test:api` | `tests/src/api/admin-invariants.spec.ts`; `auth.spec.ts`; `search.spec.ts`; `security-coverage.spec.ts` | Validate HTTP contracts, input rejection, auth/session behavior, search boundaries, authorization, and admin inventory rules. | Latest recorded local run: 29/29 passed. |
 | Security — `pnpm test:security` | `tests/src/security/errors.spec.ts`; `tests/src/api/security-coverage.spec.ts` | Check local negative paths: malformed or forged sessions, unsafe origins, malformed JSON, safe error responses, rate limits, and DTO exposure. | 12/12 passed in the recorded final run. This is local application testing, not a third-party penetration test. |
 | Concurrency — `pnpm test:concurrency` | `tests/src/concurrency/holds.spec.ts` | Send simultaneous real database requests and assert the persisted nightly inventory never exceeds capacity; exercise bounded retry behavior. | 5/5 passed. I-07 repeated 20 simultaneous last-room requests ten times; each repetition had one winner. |
 | End to end — `pnpm test:e2e` | `tests/src/e2e/reservation-flow.spec.ts` | Test customer and admin workflows in a browser, including mobile layout, validation, timeout, expiry, cancellation, and key page content. | 21 passed, 1 skipped for the blocked WebKit U-03 keyboard-focus leg. Firefox could not launch for the U-09 leg. |
@@ -66,7 +66,7 @@ The suites overlap, so their totals are not unique test-case counts. The authori
 
 ## 4. Current post-move verification evidence
 
-These focused checks were run from `/Users/pranavmk/Downloads/Software-Testing-Portfolio` after the repository move:
+These focused checks were recorded after the repository was moved to a new local checkout:
 
 | Command / check | Result | Retained evidence |
 |---|---|---|
@@ -76,7 +76,7 @@ These focused checks were run from `/Users/pranavmk/Downloads/Software-Testing-P
 | Running web on port 3001; browser page and proxied search | Web page HTTP 200; web-to-API search HTTP 200 with two Bengaluru stays. | `06_Test_Reports/raw-runs/downloads-verification/web-server.log` and `smoke-check.log` |
 | Live customer/admin session through the web proxy | Customer login, `/auth/me`, and logout returned HTTP 200; admin login and hotel list returned HTTP 200 with 3 seeded hotels. Credentials were read from local `.env` and were not printed. | `06_Test_Reports/raw-runs/downloads-verification/live-auth-admin-smoke.log` |
 
-Port 3000 was occupied by another local project, so this repository's frontend is running at `http://localhost:3001`. The API is at `http://127.0.0.1:4000`. The original combined `pnpm dev` attempt and its port conflict are recorded in `dev-server.log`; the hotel services were then started separately without stopping the other project. The log and XML files are [API output](06_Test_Reports/raw-runs/downloads-verification/api-command.log), [API JUnit](06_Test_Reports/raw-runs/downloads-verification/api.xml), [coverage output](06_Test_Reports/Coverage/command-download-verification.log), [readiness/search smoke check](06_Test_Reports/raw-runs/downloads-verification/smoke-check.log), and [customer/admin smoke check](06_Test_Reports/raw-runs/downloads-verification/live-auth-admin-smoke.log).
+Port 3000 was occupied by another local project, so this repository's frontend was run at `http://localhost:3001`. The API was at `http://127.0.0.1:4000`. The original combined `pnpm dev` attempt and its port conflict are recorded in `dev-server.log`; the hotel services were then started separately without stopping the other project. The log and XML files are [API output](../06_Test_Reports/raw-runs/downloads-verification/api-command.log), [API JUnit](../06_Test_Reports/raw-runs/downloads-verification/api.xml), [coverage output](../06_Test_Reports/Coverage/command-download-verification.log), [readiness/search smoke check](../06_Test_Reports/raw-runs/downloads-verification/smoke-check.log), and [customer/admin smoke check](../06_Test_Reports/raw-runs/downloads-verification/live-auth-admin-smoke.log).
 
 ## 5. Honest limits
 

@@ -36,4 +36,4 @@ stateDiagram-v2
   CONFIRMED --> CANCELLED: owner cancellation
 ```
 
-The business rules and endpoint details live in `AGENTS.md` and `docs/API.md`. Features outside the blueprint (real payment, hotel providers, user messaging, production deployment) are intentionally omitted.
+The business rules and endpoint details live in `docs/Requirements.md` and `docs/API.md`. Features outside the blueprint (real payment, hotel providers, user messaging, production deployment) are intentionally omitted.

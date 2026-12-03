@@ -31,4 +31,4 @@ The IDs below are the blueprint's functional requirements. `02_Test_Case_Design/
 - Exactly 24 hours before local 15:00 check-in remains eligible for a full simulated refund; any later cancellation receives zero refund.
 - Same idempotency key and payload replays one result; same key with a different payload conflicts.
 
-The canonical route/status contract is in [API.md](API.md); the source distinction is in [reference/Source_Interpretation.md](reference/Source_Interpretation.md).
+The canonical route and status contract is in [API.md](API.md).
